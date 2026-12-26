@@ -1,0 +1,234 @@
+# Vietnam People's Navy multipurpose ASW frigate (Song Thu, 2026)
+# Metres. x = forward (transom 0, bow 104.8), y = port/starboard, z = up, z=0 is the waterline.
+# PUBLISHED: loa, beam, depth (6.2 = keel -4.0 to quarterdeck +2.2), displacement.
+# MEASURED: stations and heights from camera-solved photos of the Song Thu ceremony model (about +/-1.5 m in x, +/-0.3 m in z).
+# ESTIMATED: hull lines below water, small fittings.
+loa = 104.8
+beam = 13.6
+draft = 4.0
+
+# ---------- materials ----------
+def G(m) = m | mat("haze_grey", color=(0.50, 0.54, 0.56), metallic=0.1, roughness=0.6)
+def L(m) = m | mat("light_grey", color=(0.68, 0.71, 0.72), metallic=0.1, roughness=0.55)
+def D(m) = m | mat("deck_red", color=(0.42, 0.12, 0.08), metallic=0.0, roughness=0.8)
+def K(m) = m | mat("black", color=(0.03, 0.03, 0.035), metallic=0.2, roughness=0.45)
+def P(m) = m | mat("panel_grey", color=(0.22, 0.27, 0.31), metallic=0.2, roughness=0.5)
+def W(m) = m | mat("white", color=(0.92, 0.93, 0.93), metallic=0.0, roughness=0.4)
+def R(m) = m | mat("antifoul_red", color=(0.34, 0.035, 0.06), metallic=0.0, roughness=0.6)
+def B(m) = m | mat("bronze", color=(0.72, 0.50, 0.20), metallic=0.9, roughness=0.3)
+
+# ---------- hull form ----------
+def bd(x) = max(0.07, beam/2 * (1 - pow((x-58)/46.8, 2.6))) if x > 58 else beam/2 - 1.1*pow((58-x)/58, 2)
+def zd(x) = 3.9 + 3.0*pow((x-60)/44.8, 1.8) if x > 60 else 3.9
+def zt(x) = 5.1 + 1.9*pow((x-68)/36.8, 1.4) if x > 68 else (3.92 if x < 60.5 else 5.1)
+def zk(x) = -draft + 10.75*(x-93.7)/11.1 if x > 93.7 else (-draft + 3.2*pow((32-x)/32, 1.7) if x < 32 else -draft)
+nm = 2.62  # midship fullness, tuned so the submerged volume matches the published 2,145 t
+def nf(x) = nm - (nm-0.85)*pow((x-55)/49.8, 0.7) if x > 55 else (nm + 7*(40-x)/40 if x < 40 else nm)
+def hb(x, s) = max(0.05, bd(x)*(1 - pow(1-s, nf(x))))
+def zh(x) = min(zd(x), zt(x)-0.05)
+def hu(x) = bd(x) - 0.14*(zt(x)-3.9) - 0.6 if x < 68.2 else bd(x) + (zt(x)-zh(x))*(0.24*min(1,(x-68)/22)-0.14)
+ss = [0, 0.04, 0.1, 0.18, 0.28, 0.4, 0.55, 0.75, 1]
+sb = [0, 0.25, 0.45, 0.6, 0.72, 0.82, 0.9, 0.96, 1]
+def sec5(b, n, k, h, u, t) = [(max(0.05, b*(1-pow(1-s,n))), k+s*(h-k)) for s in ss] + [(u,t), (-u,t)] + [(-max(0.05, b*(1-pow(s,n))), k+(1-s)*(h-k)) for s in sb]
+def sec(x) = sec5(bd(x), nf(x), zk(x), zh(x), hu(x), zt(x))
+xs = [0, 4, 8, 13, 18, 24, 30, 36, 42, 48, 55, 60, 61, 65, 68.1, 68.28] + [70+1.5*i for i in range(22)] + [102.6, 103.6, 104.4, 104.8]
+_hull = loft([(x, sec(x)) for x in xs]) | rot(90, 0, 90)
+
+# forecastle well: leaves a 1.1 m bulwark around the foredeck
+def bi(x) = max(0.05, (hb(x, 1 - (1.15-zt(x)+zh(x))/(zh(x)-zk(x))) if zt(x)-zh(x) < 1.15 else bd(x)) - 0.3)
+def well4(b, t, lo, hi) = [(b, t+lo), (b+0.04*(hi-lo), t+hi), (-b-0.04*(hi-lo), t+hi), (-b, t+lo)]
+def well(x, a, b) = well4(bi(x), zt(x), a, b)
+xw = [70+1.5*i for i in range(22)]
+_well = loft([(x, well(x, -1.15, 1.2)) for x in xw]) | rot(90, 0, 90)
+_qd = [box(21.9, 4, 1.5, at=(12.25, 6.9, 2.95)), box(21.9, 4, 1.5, at=(12.25, -6.9, 2.95)), box(7, 16, 1.5, at=(0, 0, 2.95)), box(2.8, 16, 3, at=(0, 0, 3.7))]
+_hullc = _hull | cut(_well) | cut(_qd)
+hull_bottom = R(_hullc | intersect(box(120, 20, 10, at=(52, 0, -5)))) | group("hull")
+hull_top = G(_hullc | cut(box(120, 20, 10, at=(52, 0, -5)))) | group("hull")
+foredeck = D(loft([(x, well(x, -1.17, -1.09)) for x in xw]) | rot(90, 0, 90)) | group("hull")
+breakwater = L(union([box(0.12, 4.0, 0.9, at=(89.6, 1.8, 5.1), rot=(0,0,25)), box(0.12, 4.0, 0.9, at=(89.6, -1.8, 5.1), rot=(0,0,-25))])) | group("hull")
+bulwark_ribs = G([box(0.08, 0.2, 0.95, at=(x, k*(bi(x)-0.0), zt(x)-0.62)) for x in [90.5, 92, 93.5, 95, 96.5, 98, 99.5] for k in [-1, 1]]) | group("hull")
+
+# underwater gear
+bilge_keels = R(box(23, 0.12, 1.4, at=(41.5, 3.75, -2.75), rot=(40,0,0)) | mirror(y)) | group("hull/appendages")
+stabilisers = R(box(2.0, 3.2, 0.25, at=(57.4, 4.1, -3.0), rot=(-38,0,0)) | mirror(y)) | group("hull/appendages")
+sonar_dome = R(sphere(1, segs=32) | scale(3.2, 0.9, 1.0) | move(81.5, 0, -4.0)) | group("hull/appendages")
+shafts = L(tube([(24, 1.9, -2.9), (6.6, 2.3, -3.5)], r=0.17) | mirror(y)) | group("hull/appendages")
+struts = R(box(0.5, 0.16, 2.4, at=(8.4, 2.25, -2.3)) | mirror(y)) | group("hull/appendages")
+rudders = R(extrude2d([(2.0,-0.5),(4.8,-0.6),(4.3,-4.3),(2.5,-4.3)], 2.18, 2.42, plane="xz") | mirror(y)) | group("hull/appendages")
+_blade = box(0.09, 0.6, 1.25, at=(0,0,0.75), rot=(0,0,35))
+_prop = union([cyl(0.26, 0.7, axis="x")] + [_blade | rot(i*72, 0, 0) for i in range(5)])
+props = B(_prop | move(6.4, 2.3, -3.5) | mirror(y)) | group("hull/appendages")
+
+# ---------- superstructure ----------
+def st(x, z) = bd(x) - 0.14*(z - 3.9)
+def side(x, z) = [(bd(x)-1.2, 3.0), (bd(x), 3.9), (st(x,z), z), (-st(x,z), z), (-bd(x), 3.9), (-bd(x)+1.2, 3.0)]
+_ss = loft([(x, side(x, 9.7)) for x in [40, 44, 48, 53, 58, 63, 68.3]]) | rot(90, 0, 90)
+_step = extrude2d([(39, 8.8), (53.5, 8.8), (54.3, 9.8), (39, 9.8)], -8, 8, plane="xz")
+_torp = [box(4.4, 3.0, 1.7, at=(44.7, 6.5, 4.95)), box(4.4, 3.0, 1.7, at=(44.7, -6.5, 4.95))]
+superstructure = G(_ss | cut(_step) | cut(box(6.4, 11.0, 4, at=(50.4, 0, 9.4))) | cut(_torp)) | group("superstructure")
+boat_deck = G(loft([(x, side(x, 7.35)) for x in [31, 35, 40.1]]) | rot(90, 0, 90) | cut(box(8.8, 11.6, 2, at=(35.7, 0, 7.8)))) | group("superstructure")
+boat_deck_red = D(box(8.7, 11.5, 0.06, at=(35.7, 0, 6.82))) | group("superstructure")
+ciws_deck = D(box(6.9, 11.3, 0.06, at=(43.6, 0, 8.82))) | group("superstructure")
+ssm_deck = D(box(6.3, 10.9, 0.06, at=(50.4, 0, 7.42))) | group("superstructure")
+
+# VLS house ahead of the bridge
+def hs(a, b, c) = [(a, -6.3+b), (68.6, -6.3+b), (78.2-c, -3.5+b), (78.2-c, 3.5-b), (68.6, 6.3-b), (a, 6.3-b)]
+vls_house = G(loft([(3.5, hs(66, 0, 0)), (6.8, hs(66, 0.3, 0.5))])) | group("superstructure")
+vls_deck = D(loft([(6.78, hs(67, 0.36, 0.58)), (6.85, hs(67, 0.36, 0.58))])) | group("superstructure")
+
+# bridge front (sloped) + window band
+def br(f, w, c, a) = [(a, -w), (f-2.4, -w), (f, -c), (f, c), (f-2.4, w), (a, w)]
+def bf(f, w, c) = [(62, -w), (68.25, -w), (f, -c), (f, c), (68.25, w), (62, w)]
+bridge_front = G(loft([(4.5, bf(71.6, 6.6, 3.7)), (9.7, bf(69.7, 5.92, 3.4))])) | group("superstructure")
+bridge = G(loft([(9.5, br(69.6, 5.55, 3.3, 61.5)), (9.9, br(69.6, 5.55, 3.3, 61.5)), (10.95, br(69.95, 5.85, 3.45, 61.5))])) | group("superstructure")
+bridge_aft = G(box(8.6, 8.8, 2.2, at=(58.2, 0, 9.85))) | group("superstructure")
+bridge_roof = D(union([loft([(10.93, br(70.0, 5.9, 3.5, 61.3)), (11.05, br(70.05, 5.95, 3.55, 61.3))]), box(8.2, 9.8, 0.12, at=(58.0, 0, 10.99))])) | group("superstructure")
+_wf = [box(0.12, 0.95, 0.55, at=(69.83, y, 10.45), rot=(0,18.4,0)) for y in [-2.55, -1.28, 0, 1.28, 2.55]]
+bridge_windows = K(_wf + [box(0.92, 0.12, 0.55, at=(68.62+t*0.707, 1*(4.56-t*0.707), 10.45), rot=(-1*12,0,-1*45)) for t in [-1.05, 0, 1.05]] + [box(0.85, 0.12, 0.55, at=(x, 1*5.72, 10.45), rot=(-1*15,0,0)) for x in [63.9, 65.1, 66.3]] + [box(0.92, 0.12, 0.55, at=(68.62+t*0.707, -1*(4.56-t*0.707), 10.45), rot=(1*12,0,1*45)) for t in [-1.05, 0, 1.05]] + [box(0.85, 0.12, 0.55, at=(x, -1*5.72, 10.45), rot=(1*15,0,0)) for x in [63.9, 65.1, 66.3]]) | group("superstructure")
+
+# funnel / engine casing
+def rc(x0, x1, w) = [(x0, -w), (x1, -w), (x1, w), (x0, w)]
+_fcut = extrude2d([(39,12.62),(39,15),(49,15),(49,13.78)], -5, 5, plane="xz")
+funnel = G(loft([(8.0, rc(40.35, 47.1, 2.95)), (10.9, rc(40.45, 46.6, 2.65)), (13.8, rc(40.75, 45.85, 1.85))]) | cut(_fcut) | cut(box(4.0, 2.7, 0.5, at=(43.3, 0, 13.12), rot=(0,-6.6,0)))) | group("superstructure")
+_louv = union([box(1.32, 0.12, 1.75)] + [box(1.24, 0.2, 0.07, at=(0, 0, -0.74+0.185*i)) for i in range(9)])
+intakes = P(union([_louv | rot(5.7,0,0) | move(41.35+1.5*i, 2.83, 9.85) for i in range(3)]) | mirror(y)) | group("superstructure")
+_ex = tube(bezier([(0,0,0),(0,0,1.1),(-0.2,0,1.3),(-1.2,0,1.3)], segs=10), r=0.42)
+exhausts = K([_ex | move(x, y, 12.75+0.116*(x-43)) for x in [42.7, 44.6] for y in [-0.72, 0.72]]) | group("superstructure")
+
+# hangar
+hangar = G(loft([(3.6, rc(25.8, 40.4, 2.95)), (10.5, rc(26.1, 40.4, 2.6))]) | add(cyl(0.3, 5.6, axis="y", at=(26.2, 0, 10.45)))) | group("superstructure")
+hangar_door = P(union([box(0.2, 4.6, 5.7, at=(25.92, 0, 6.95), rot=(0,2.5,0))] + [box(0.3, 4.6, 0.08, at=(25.8+0.044*(z-4.4), 0, z)) for z in [4.4,4.9,5.4,5.9,6.4,6.9,7.4,7.9,8.4,8.9,9.4]])) | group("superstructure")
+
+hangar_radar = W(union([box(0.7,0.7,0.5,at=(36.0,0,10.7)), cyl(0.12,1.0,at=(36.0,0,11.3)), box(2.4,0.18,0.16,at=(36.0,0,11.8)), cyl(0.09,0.7,at=(32.4,0,10.8)), sphere(0.32,at=(32.4,0,11.35))])) | group("superstructure")
+# ---------- mast ----------
+def oc(h, c) = [(58.3+h, -(h-c)), (58.3+h, h-c), (58.3+h-c, h), (58.3-h+c, h), (58.3-h, h-c), (58.3-h, -(h-c)), (58.3-h+c, -h), (58.3+h-c, -h)]
+mast = G(loft([(10.9, oc(2.9, 0.8)), (14.6, oc(2.1, 0.9)), (15.6, oc(1.95, 1.6)), (18.6, oc(1.2, 1.0))])) | group("mast")
+mast_platform = G(loft([(10.9, rc(58, 64.3, 2.5)), (14.2, rc(58, 63.3, 1.8))])) | group("mast")
+mast_cap = G(union([loft([(18.5, oc(1.38, 0.55)), (18.68, oc(1.38, 0.55))]), loft([(18.6, oc(0.85, 0.3)), (19.9, oc(0.55, 0.18))]), extrude2d([(55.7,19.55),(58.3,19.35),(58.3,19.75),(55.7,19.68)], -0.18, 0.18, plane="xz")])) | group("mast")
+_fr = box(0.12, 1.25, 1.65) | rot(0, -11, 0) | move(1.24, 0, 0)
+_pn = box(0.12, 0.98, 1.35) | rot(0, -11, 0) | move(1.31, 0, 0)
+aesa_frames = L([_fr | rot(0,0,a) | move(58.3,0,17.2) for a in [45,135,225,315]]) | group("mast")
+aesa_panels = P([_pn | rot(0,0,a) | move(58.3,0,17.2) for a in [45,135,225,315]]) | group("mast")
+fire_control = L(union([cyl(0.3, 0.6, at=(58.7,0,20.05)), box(0.6,0.95,0.75,at=(58.7,0,20.5)), cyl(0.6, 0.3, axis="x", at=(59.05,0,20.45))])) | group("mast")
+topmast = L(union([cyl(0.06, 3.2, at=(57.95,0,21.3)), box(0.08,1.9,0.08,at=(57.95,0,21.9)), box(0.08,1.2,0.08,at=(57.95,0,22.5)), cyl(0.05, 8.9, at=(55.8,0,15.4))])) | group("mast")
+nav_radar = W(union([cyl(0.2, 0.6, at=(62.4,0,14.45)), box(0.28, 2.6, 0.26, at=(62.4,0,14.8))])) | group("mast")
+def dome(x, y, z, r) = union([cyl(r*0.35, 0.9, at=(x,y,z+0.4)), cyl(r, r, at=(x,y,z+0.7+r/2)), sphere(r, at=(x,y,z+0.7+r))])
+radomes = W([dome(64.7, 2.9, 11, 0.62), dome(64.7, -2.9, 11, 0.62), dome(58.6, 4.0, 11, 0.42), dome(58.6, -4.0, 11, 0.42)]) | group("mast")
+mast_domes = L(union([box(0.9, 1.4, 0.15, at=(58.3, 2.35, 14.4)), cyl(0.36, 0.8, at=(58.3, 2.6, 14.85)), sphere(0.36, at=(58.3, 2.6, 15.25))]) | mirror(y)) | group("mast")
+esm_boxes = L(union([cyl(0.3, 0.5, at=(55.4, 3.9, 11.25)), box(1.4, 1.2, 1.0, at=(55.4, 3.9, 11.9))]) | mirror(y)) | group("mast")
+whips = L([cyl(0.05, h, at=(x, y, 11+h/2)) for (x, y, h) in [(63.6, 5.2, 8.6), (63.6, -5.2, 8.6), (62.6, 5.2, 5.6), (62.6, -5.2, 5.6)]]) | group("mast")
+
+# ---------- weapons ----------
+# 76 mm gun on tall ring
+_gz = 4.35
+gun_base = G(revolve([(0,_gz),(1.75,_gz),(1.7,_gz+1.0),(1.5,_gz+1.7),(0,_gz+1.7)], segs=48) | move(82.6,0,0)) | group("weapons/gun76")
+_gh = extrude2d(fillet2d([(-1.9,0,0.1),(1.2,0,0.1),(1.9,0.7,0.2),(0.7,2.2,0.4),(-1.0,2.3,0.6),(-1.9,1.5,0.6)], segs=5), -1.4, 1.4, plane="xz")
+_gplan = extrude2d(fillet2d([(-1.95,-1.5,1.35),(0.6,-1.5,0.9),(1.95,-0.75,0.3),(1.95,0.75,0.3),(0.6,1.5,0.9),(-1.95,1.5,1.35)], segs=8), -0.1, 2.5)
+gun_house = L(_gh | scale(1,1.2,1) | intersect(_gplan) | cut(box(2.4, 0.75, 1.9, at=(1.7, 0, 1.45))) | add(box(1.0,0.9,0.4,at=(-0.6,0,2.3))) | move(82.6, 0, _gz+1.72)) | group("weapons/gun76")
+gun_barrel = K(union([box(1.6,0.6,0.6,at=(0.4,0,0)), cyl(0.17,2.2,axis="x",at=(1.8,0,0)), cyl(0.1,4.6,axis="x",at=(3.0,0,0)), cyl(0.15,0.35,axis="x",at=(5.2,0,0))]) | rot(0,-6,0) | move(83.0,0,_gz+2.95)) | group("weapons/gun76")
+
+# RBU-type launchers: 12 tubes in a horseshoe
+def tb(a) = pipe(0.17, 0.125, 1.8) | rot(0,90,0) | move(0, 0.66*cos(a*pi/180), 0.66*sin(a*pi/180))
+_rbu = union([tb(-60+27.27*i) for i in range(12)] + [box(1.0,0.9,0.5), box(1.0,0.16,1.1), box(1.0,1.2,0.16)]) | rot(0,-12,0) | move(0,0,1.75)
+rbu = L(union([_rbu, cone(0.42, 0.25, 1.6, at=(0,0,0.75))]) | move(87.0, 2.2, 4.62) | mirror(y)) | group("weapons/rbu")
+
+# 12-cell VLS: two groups of six
+_hatch = box(1.05, 1.05, 0.16) | bevel(top_rim, 0.05)
+vls_frames = P([box(3.7, 2.55, 0.1, at=(73.6, y, 6.9)) for y in [-1.6, 1.6]]) | group("weapons/vls")
+vls_hatches = W([_hatch | move(73.6+i*1.18, k*1.6+j*0.59, 7.02) for i in [-1,0,1] for j in [-1,1] for k in [-1,1]]) | group("weapons/vls")
+
+# 2 x 4 anti-ship missile canisters, firing outboard
+_can = union([box(4.2, 0.92, 0.92), sphere(0.4, at=(2.06,0,0))])
+_quad = union([_can | move(0,y,z) for y in [-0.47,0.47] for z in [-0.47,0.47]] + [box(0.14,2.05,2.05,at=(x,0,0)) for x in [-1.4,0,1.4]]) | rot(0,-28,0) | move(0,0,2.0)
+_ssm = union([_quad, box(2.6,1.6,0.9,at=(0,0,0.45))])
+ssm_port = L(_ssm | rot(0,0,90) | move(52.0, -0.9, 7.45)) | group("weapons/ssm")
+ssm_stbd = L(_ssm | rot(0,0,-90) | move(48.7, 0.9, 7.45)) | group("weapons/ssm")
+
+# twin 533 mm trainable torpedo tubes in side openings
+_tt = union([cyl(0.36,4.2,axis="x",at=(0,y,0)) for y in [-0.38,0.38]] + [cyl(0.41,0.12,axis="x",at=(x,y,0)) for x in [-1.9,-0.7,0.6,1.9] for y in [-0.38,0.38]] + [cyl(0.45,0.8,at=(-0.4,0,-0.5))])
+torpedo_tubes = L(_tt | rot(0,0,5) | scale(0.95,1,1) | move(44.7, 6.0, 4.95) | mirror(y)) | group("weapons/torpedo")
+
+# AK-630M CIWS, built at the origin facing +x. PUBLISHED: 1.24 m mount ring, 1.07 m above deck, 6 x 30 mm.
+# Shape from reference photos: ribbed skirt, flange, two-cheek turret, barrel slot, wraparound handrail.
+_ak_rib = extrude2d([(0.45,0.04),(0.845,0.04),(0.845,0.08),(0.64,0.53),(0.45,0.53)], -0.02, 0.02, plane="xz")
+_ak_skirt = union([revolve([(0,0),(0.88,0),(0.88,0.045),(0.79,0.045),(0.59,0.54),(0,0.54)], segs=48)] + [_ak_rib | rot(0,0,22.5*i+11.25) for i in range(16)])
+_ak_flange = revolve([(0,0.52),(0.6,0.52),(0.62,0.535),(0.62,0.575),(0.575,0.6),(0,0.6)], segs=48)
+_ak_dome = revolve([(0,0.57),(0.55,0.57),(0.545,0.70),(0.535,0.80),(0.51,0.88),(0.46,0.945),(0.38,0.99),(0.26,1.015),(0,1.025)], segs=64)
+_ak_cheek = union([sphere(1, segs=32, rings=16) | scale(0.36, 0.215, 0.25) | move(0,0,0.795), cyl(1, 0.225, segs=32) | scale(0.36, 0.215, 1) | move(0,0,0.6825)])
+_ak_cheeks = [_ak_cheek | move(0.2, k*0.225, 0) for k in [-1,1]]
+_ak_slot = union([box(0.9, 0.23, 0.6, at=(0.58, 0, 1.02)), cyl(0.115, 0.9, axis="x", at=(0.58, 0, 0.72))])
+_ak_rail = tube([(0.585*cos(a*pi/180), 0.585*sin(a*pi/180), 0.79) for a in range(48, 313, 12)], r=0.013)
+_ak_lugs = [box(0.09, 0.035, 0.035, at=(0.555,0,0.79)) | rot(0,0,a) for a in [60,120,180,240,300]]
+_ak_turret = _ak_dome | smooth_add(union(_ak_cheeks), 0.09, voxel_size=0.018) | cut(_ak_slot) | add(_ak_rail) | add(_ak_lugs) | smooth(40)
+_ak_bores = [cyl(0.017, 0.3, axis="x", segs=12, at=(1.36, 0.046*cos(i*pi/3), 0.046*sin(i*pi/3))) for i in range(6)]
+_ak_gun = union([cyl(0.072, 1.05, axis="x", at=(0.5,0,0)), cyl(0.082, 0.42, axis="x", at=(1.15,0,0)), cyl(0.088, 0.04, axis="x", at=(0.72,0,0)), box(0.36, 0.17, 0.2, at=(0.14,0,0))]) | cut(_ak_bores)
+def ak_place(m) = m | rot(0,0,180) | move(41.5, 4.4, 8.85) | mirror(y)
+ciws_base = G(ak_place(union([_ak_skirt, _ak_flange]))) | group("weapons/ciws")
+ciws = L(ak_place(_ak_turret)) | group("weapons/ciws")
+ciws_barrels = K(ak_place(_ak_gun | rot(0,-14,0) | move(0.02,0,0.77))) | group("weapons/ciws")
+
+# decoy launchers (4), twin MANPADS (2), optical directors
+_decoy = union([box(0.7,0.6,1.1,at=(0,0,0.55))] + [cyl(0.13,1.0,at=(-0.42+0.28*i,-0.15+0.3*j,1.5)) for i in range(4) for j in range(2)])
+decoys = L([_decoy | move(x,y,z) for (x,y,z) in [(79.7,4.0,4.3),(79.7,-4.0,4.3),(27.6,5.0,3.9),(27.6,-5.0,3.9)]]) | group("weapons/decoys")
+_mp = union([cyl(0.13,1.1,at=(0,0,0.55)), box(0.5,0.9,0.18,at=(0,0,1.1)), cyl(0.1,1.8,axis="x",at=(0.2,0.34,1.28)), cyl(0.1,1.8,axis="x",at=(0.2,-0.34,1.28))])
+manpads = L([_mp | rot(0,0,a) | move(66.8,y,11.03) for (y,a) in [(4.6,30),(-4.6,-30)]]) | group("weapons/manpads")
+directors = L([union([cyl(0.12,1.1,at=(68.9,y,11.55)), cyl(0.27,0.6,axis="x",at=(68.9,y,12.2))]) for y in [-1.6,1.6]]) | group("weapons/directors")
+
+# ---------- deck fittings ----------
+def seg(x0,y0,x1,y1,z,n) = [tube([(x0,y0,z+h),(x1,y1,z+h)], r=0.035) for h in [0.4,0.75,1.1]] + [cyl(0.045,1.1,segs=8,at=(x0+(x1-x0)*i/n, y0+(y1-y0)*i/n, z+0.55)) for i in range(n+1)]
+rails_bridge = L(union(seg(61.4,5.75,67.6,5.75,11.03,5) + seg(67.6,5.75,69.85,3.45,11.03,3)) | mirror(y)) | group("fittings/rails")
+rails_bridge_front = L(union(seg(69.85,3.45,69.85,-3.45,11.03,5))) | group("fittings/rails")
+rails_aft = L(union(seg(54.0,4.75,61.3,4.75,11.03,5) + seg(54.0,4.75,54.0,-4.75,11.03,6) + seg(54.0,-4.75,61.3,-4.75,11.03,5))) | group("fittings/rails")
+rails_boat = L(union(seg(24.5,6.3,30.9,6.35,3.9,5)) | mirror(y)) | group("fittings/rails")
+rails_quarter = L(union(seg(1.6,5.6,13.4,6.0,2.2,7) + seg(20.3,6.15,22.8,6.25,2.2,2)) | mirror(y)) | group("fittings/rails")
+quarter_louvre = P(union([box(6.4,0.1,1.2,at=(16.9,6.05,2.95),rot=(0,0,0.9))] + [box(0.08,0.2,1.2,at=(13.9+0.5*i,6.05,2.95)) for i in range(13)]) | mirror(y)) | group("fittings")
+raft_canisters = W([cyl(0.36,1.5,axis="x",at=(x,k*5.75,4.45)) for x in [22.3,24.3] for k in [-1,1]] + [box(0.9,0.5,0.3,at=(x,k*5.75,4.05)) for x in [22.3,24.3] for k in [-1,1]]) | group("fittings")
+rails_transom = L(union(seg(0.12,-4.8,0.12,4.8,2.2,6))) | group("fittings/rails")
+
+liferafts = P([box(1.65,0.14,1.0,at=(x,k*(st(x,9.15)+0.03),9.15),rot=(-k*(-8),0,0)) for x in [57.2,59,60.8] for k in [-1,1]]) | group("fittings")
+side_doors = P([box(2.6,0.12,2.9) | rot(k*8,0,0) | move(48.6, k*(st(48.6,5.45)+0.02), 5.45) for k in [-1,1]]) | group("fittings")
+hose_reels = D([torus(0.32,0.12,segs=20,rings=8) | rot(90,0,k*(-16.3)) | move(x, k*(6.12-(x-68.6)*0.292), 5.55) for x in [74.4,75.2,76.9] for k in [-1,1]]) | group("fittings")
+def ay(x, z) = hb(x, (z-zk(x))/(zh(x)-zk(x)))
+windlass = K(union([cyl(0.5,1.0,at=(93.4,0.95,5.35)), cyl(0.62,0.15,at=(93.4,0.95,5.85)), cyl(0.28,0.8,at=(91.4,1.5,5.1)), cyl(0.28,0.8,at=(95.8,1.2,5.5)), box(4.0,0.14,0.14,at=(95.8,0.6,5.45),rot=(0,-4,-5))]) | mirror(y)) | group("fittings")
+hawse = K([torus(0.32,0.09,segs=20,rings=8) | rot(90,0,-k*a) | move(x, k*(ay(x,zz)+0.02), zz) for (x,zz,a) in [(96.6,5.2,24),(91.3,4.75,17)] for k in [-1,1]]) | group("fittings")
+_anch = union([box(0.28,0.22,1.7), box(1.4,0.26,0.3,at=(0,0,-0.8)), box(0.25,0.24,0.8,at=(0.6,0,-0.5),rot=(0,20,0)), box(0.25,0.24,0.8,at=(-0.6,0,-0.5),rot=(0,-20,0))])
+anchors = K([_anch | rot(k*(-38),0,k*(-22)) | move(98.9, k*(ay(98.9,4.0)+0.06), 4.0) for k in [-1,1]]) | group("fittings")
+jackstaff = L(cyl(0.06,3.2,at=(102.4,0,7.6))) | group("fittings")
+flag = mat(box(0.8,0.04,0.5,at=(102.0,0,8.9)), "flag_red", color=(0.80,0.05,0.05), roughness=0.7) | group("fittings")
+
+# RHIBs + cranes
+def bs(w, z0, z1) = [(0.05,z0),(w*0.75,z0+0.3*(z1-z0)),(w,z1),(-w,z1),(-w*0.75,z0+0.3*(z1-z0)),(-0.05,z0)]
+_boat = loft([(0,bs(0.95,0.25,1.15)),(4.2,bs(1.0,0.15,1.2)),(6.0,bs(0.7,0.35,1.35)),(7.2,bs(0.08,1.0,1.5))]) | rot(90,0,90)
+boats = L(union([_boat, extrude2d([(2.2,1.1),(4.4,1.1),(3.6,2.0),(2.4,2.0)],-0.6,0.6,plane="xz")]) | move(32.4,4.75,6.75) | mirror(y)) | group("fittings/boats")
+cranes = L(union([cyl(0.35,2.0,at=(31.9,4.7,7.8)), box(3.6,0.35,0.4,at=(33.3,4.7,9.2),rot=(0,-20,0))]) | mirror(y)) | group("fittings/boats")
+
+# ---------- flight deck ----------
+def fd(x) = bd(x) - 0.02
+flight_deck = G(loft([(x, [(fd(x),3.68),(fd(x),3.96),(-fd(x),3.96),(-fd(x),3.68)]) for x in [1.4,8,16,25.9]]) | rot(90,0,90)) | group("flight_deck")
+def ring(ro, ri) = pipe(ro, ri, 0.04) | move(12, 0, 3.98)
+deck_marks = W([ring(5.0,4.6), ring(2.0,1.75)] + [box(21.6,0.14,0.04,at=(13.0,k*5.05,3.98)) for k in [-1,1]] + [box(0.14,10.1,0.04,at=(x,0,3.98)) for x in [2.2,23.8]] + [box(1.0,0.4,0.04,at=(16.6+1.5*i,k*0.7,3.98)) for i in range(3) for k in [-1,1]]) | group("flight_deck")
+nets = L([union([box(2.5,0.05,0.05,at=(0,0,z)) for z in [0.05,0.45,0.85]] + [box(0.05,0.05,0.85,at=(d,0,0.45)) for d in [-1.22,0,1.22]]) | rot(-k*25,0,0) | move(x, k*(fd(x)-0.03), 3.92) for x in [3.0,5.8,8.6,11.4,14.2,17,19.8] for k in [-1,1]]) | group("flight_deck")
+
+# ---------- Ka-28-type helicopter (nose forward) ----------
+def el(w, zc, h) = [(w*max(-1,min(1,1.2*cos(2*pi*i/20))), zc+h*max(-1,min(1,1.2*sin(2*pi*i/20)))) for i in range(20)]
+_fus = loft([(-5.6,el(0.22,2.5,0.25)),(-3.0,el(0.65,2.2,0.65)),(-1.2,el(1.05,1.85,1.05)),(2.6,el(1.1,1.8,1.1)),(4.2,el(1.0,1.65,0.95)),(5.2,el(0.6,1.4,0.6)),(5.5,el(0.3,1.35,0.3))]) | rot(90,0,90)
+_eng = loft([(-2.2,el(0.35,3.0,0.3)),(-0.5,el(0.85,3.15,0.5)),(2.0,el(0.85,3.15,0.5)),(2.9,el(0.6,3.05,0.35))]) | rot(90,0,90)
+_tail = [box(1.3,3.4,0.12,at=(-5.2,0,2.6)), box(1.5,0.14,1.9,at=(-5.4,1.7,2.8)), box(1.5,0.14,1.9,at=(-5.4,-1.7,2.8))]
+_hx = 10.3
+_hz = 3.96
+heli_body = W(union([_fus, _eng, cyl(0.2,1.9,at=(0.5,0,4.4)), cyl(0.42,0.25,at=(0.5,0,4.15)), cyl(0.42,0.25,at=(0.5,0,5.2))] + _tail) | move(_hx,0,_hz)) | group("helicopter")
+def blade(a, z) = tube([(0.3,0,0),(3.0,0,-0.1),(6.0,0,-1.75),(7.9,0,-4.25)], r=0.2) | scale(1,1,0.2) | rot(0,0,a) | move(_hx+0.5,0,_hz+z)
+heli_rotors = P([blade(a,5.25) for a in [20,140,260]] + [blade(a,4.2) for a in [80,200,320]]) | group("helicopter")
+heli_glass = K(union([box(0.5,1.5,0.6,at=(4.62,0,2.2),rot=(0,-38,0)), box(1.0,2.04,0.6,at=(3.75,0,2.05)), cyl(0.27,0.3,axis="x",at=(2.8,0.42,3.1)), cyl(0.27,0.3,axis="x",at=(2.8,-0.42,3.1))]) | move(_hx,0,_hz)) | group("helicopter")
+heli_gear = K(union([cyl(0.38,0.3,axis="y",at=(-1.3,1.75,0.38)), cyl(0.25,0.22,axis="y",at=(3.4,0.7,0.25))]) | mirror(y) | move(_hx,0,_hz)) | group("helicopter")
+heli_struts = L(union([tube([(-1.3,1.7,0.4),(-1.2,1.65,1.9),(-1.0,0.8,2.6)],r=0.09), tube([(3.4,0.68,0.3),(3.4,0.6,1.2)],r=0.08)]) | mirror(y) | move(_hx,0,_hz)) | group("helicopter")
+
+# ---------- contracts ----------
+disp = volume(_hull | intersect(box(120, 20, 10, at=(52, 0, -5)))) * 1.025
+assert abs(disp - 2145) < 20, "full-load displacement"
+assert abs(size_x(_hull) - loa) < 0.01, "LOA"
+assert abs(size_y(_hull) - beam) < 0.02, "beam"
+assert abs(volume(foredeck | intersect(_hull)) - volume(foredeck)) < 0.01, "foredeck stays inside the hull plating"
+assert volume(bilge_keels | intersect(_hull)) > 0.3, "bilge keels embedded in hull"
+assert volume(stabilisers | intersect(_hull)) > 0.1, "stabilisers embedded in hull"
+assert abs(size_z(ciws_base | add(ciws)) - 1.07) < 0.02, "AK-630M height above deck"
