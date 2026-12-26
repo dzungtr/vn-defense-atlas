@@ -30,6 +30,9 @@ x is metres forward of the transom, z is metres above the waterline. Typical unc
 | VLS house front | 77.9 | 6.6 |
 | Side wall, bridge front corner | 68.3 | 9.7 |
 | Mast radar top | 58.7 | 20.9 |
+| Mast lower deckhouse | 55.5 to 63.5 | 11.0 to 14.2 |
+| Mast tower | 56.0 to 60.5 at base | 14.2 to 18.3 |
+| Mast array faces (ahead, abeam, astern) | 57.0 to 59.5 | 16.6 to 17.9 |
 | Side wall step | 54.3 | 9.6 to 8.8 |
 | Funnel | 40.6 to 47.0 | up to 13.4 |
 | Torpedo opening | 42.5 to 46.9 | 4.1 to 5.8 |
