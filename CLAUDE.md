@@ -1,12 +1,14 @@
 # Repo conventions
 
 - One top-level folder per asset, named by its designation (e.g. `HVSN/`).
-- `<asset>.sculta` is the source of truth. Every other file in the folder is generated from it,
-  except the hand-written `SPEC.md`. Change the model, not the outputs.
+- `.sculta` files are the source of truth. Every other file in the folder is generated from them,
+  except the hand-written `SPEC.md` and `export.conf`. Change the model, not the outputs.
 - Each asset folder holds:
-  - `<asset>.sculta`
+  - `<model>.sculta`: one or more; outputs are named after each
   - `SPEC.md`: published / measured / estimated values, each with sources
-  - `preview.png`: one 4-view image
+  - `preview.png`: one 4-view image of the primary model
+  - `export.conf` (optional): `SCALE=` print scale (default 350), `PRIMARY=` model for the preview
+    (required with several `.sculta`)
   - `print/`: STL + 3MF
   - `vfx/`: GLB + USDZ
 - Regenerate outputs with `scripts/export.sh <folder>` after editing a `.sculta`.
