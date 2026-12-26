@@ -1,41 +1,87 @@
 # vn-defense-atlas
 
-A place storing 3D assets for Vietnamese defense industry products.
+English | [Tiếng Việt](README.vi.md)
 
-All models are built from public sources. They are approximations, not engineering data.
+3D models of Vietnamese defense industry products, for 3D printing and visual effects.
 
-## Layout
+## Models
 
-One top-level folder per asset, named by its designation (first one: `HVSN/`).
+| Asset | Description |
+|---|---|
+| [HVSN](HVSN/) | Multipurpose anti-submarine frigate |
+| [VSSL-01](VSSL-01/) | Cổ Loa rocket launcher truck, deployed and stowed |
+| [VSS-01](VSS-01/) | Tia Chớp missile, carried by the VSSL-01 |
 
-```
-<DESIGNATION>/
-  <model>.sculta   source of truth, one or more
-  SPEC.md          published / measured / estimated values, with sources
-  export.conf      optional: print scale and preview model
-  preview.png      one 4-view image of the primary model
-  print/           STL + 3MF per model, millimetres
-  vfx/             GLB + USDZ per model, full scale, metres
-```
+## Using the models
 
-`preview.png`, `print/` and `vfx/` are generated from the `.sculta` files. `SPEC.md` is hand-written and
-records where the model's values come from.
+Each asset folder has a `preview.png` and two sets of files:
 
-The print scale is 1:350 unless the folder's `export.conf` says otherwise (`HVSN/` is 1:350,
-`VSSL-01/` is 1:35).
+| Folder | Formats | Size | For |
+|---|---|---|---|
+| `print/` | STL, 3MF | Scaled, in millimetres | 3D printing |
+| `vfx/` | GLB, USDZ | Full scale, in metres, with materials | Rendering, games, AR |
 
-## Regenerating outputs
+`HVSN` prints at 1:350. `VSSL-01` and `VSS-01` print at 1:35, so they fit together as a set.
 
-Needs the `sculta` CLI (0.5.1) and `python3`.
+**The print files are not print-ready.** They contain loose pieces and details too thin to print at scale.
+Read "Print notes" in the asset's `SPEC.md` before slicing.
 
-```sh
-scripts/export.sh HVSN
-```
+## Accuracy
 
-`export.conf` holds `KEY=VALUE` lines: `SCALE=35` sets the print scale, `PRIMARY=launcher` picks the
-model shown in `preview.png` (required when the folder has several `.sculta`). Print files are a union
-of all parts; a model over sculta's 200,000-face part limit is written as several overlapping bodies.
+The models show external appearance only. They are approximations built from public sources, not
+engineering data. Each `SPEC.md` lists which values are published, measured from photos or estimated,
+along with the sources and any conflicts between them.
 
 ## Contributing
 
-See `CLAUDE.md`.
+Corrections and new Vietnamese defense products are welcome.
+
+### Rules
+
+- Use public sources only, and list them in `SPEC.md`.
+- Do not commit third-party photos, or overlays of them.
+- Edit the `.sculta` model, never the generated files.
+
+### Folder layout
+
+Each asset has one top-level folder, named by its designation.
+
+```
+<DESIGNATION>/
+  <model>.sculta   model source, in metres; one or more
+  SPEC.md          hand-written: published / measured / estimated values, with sources
+  export.conf      optional, hand-written: export settings
+  preview.png      generated: 4-view image of the primary model
+  print/           generated: STL + 3MF per model
+  vfx/             generated: GLB + USDZ per model
+```
+
+`export.conf` holds `KEY=VALUE` lines:
+
+| Key | Meaning | Default |
+|---|---|---|
+| `SCALE` | Print scale, so `35` means 1:35 | `350` |
+| `PRIMARY` | Model shown in `preview.png`, without `.sculta` | The only model; required if there are several |
+
+### Steps
+
+1. Create a branch, or fork the repo.
+2. Add or edit the `.sculta` model and its `SPEC.md`.
+3. Regenerate the outputs. This needs `bash`, `python3` and the `sculta` CLI (0.5.1):
+
+   ```sh
+   scripts/export.sh HVSN
+   ```
+
+4. For a new asset, add a row to the Models table in `README.md` and `README.vi.md`.
+5. Commit the sources and outputs together, using [conventional commits](https://www.conventionalcommits.org/),
+   for example `feat(hvsn): add HVSN frigate asset`.
+6. Open a pull request.
+
+By contributing, you agree to license your work under the terms below.
+
+## License
+
+- **Models, images and documentation:** [CC BY 4.0](LICENSE). You may use, change and sell them if you
+  credit `dzungtr`, link to this repo and the license, and say whether you made changes.
+- **Code in `scripts/`:** [MIT](scripts/LICENSE).
