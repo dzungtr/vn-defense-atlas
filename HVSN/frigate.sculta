@@ -101,20 +101,23 @@ hangar_door = P(union([box(0.2, 4.6, 5.7, at=(25.92, 0, 6.95), rot=(0,2.5,0))] +
 
 hangar_radar = W(union([box(0.7,0.7,0.5,at=(36.0,0,10.7)), cyl(0.12,1.0,at=(36.0,0,11.3)), box(2.4,0.18,0.16,at=(36.0,0,11.8)), cyl(0.09,0.7,at=(32.4,0,10.8)), sphere(0.32,at=(32.4,0,11.35))])) | group("superstructure")
 # ---------- mast ----------
-def oc(h, c) = [(58.3+h, -(h-c)), (58.3+h, h-c), (58.3+h-c, h), (58.3-h+c, h), (58.3-h, h-c), (58.3-h, -(h-c)), (58.3-h+c, -h), (58.3+h-c, -h)]
-mast = G(loft([(10.9, oc(2.9, 0.8)), (14.6, oc(2.1, 0.9)), (15.6, oc(1.95, 1.6)), (18.6, oc(1.2, 1.0))])) | group("mast")
-mast_platform = G(loft([(10.9, rc(58, 64.3, 2.5)), (14.2, rc(58, 63.3, 1.8))])) | group("mast")
-mast_cap = G(union([loft([(18.5, oc(1.38, 0.55)), (18.68, oc(1.38, 0.55))]), loft([(18.6, oc(0.85, 0.3)), (19.9, oc(0.55, 0.18))]), extrude2d([(55.7,19.55),(58.3,19.35),(58.3,19.75),(55.7,19.68)], -0.18, 0.18, plane="xz")])) | group("mast")
-_fr = box(0.12, 1.25, 1.65) | rot(0, -11, 0) | move(1.24, 0, 0)
-_pn = box(0.12, 0.98, 1.35) | rot(0, -11, 0) | move(1.31, 0, 0)
-aesa_frames = L([_fr | rot(0,0,a) | move(58.3,0,17.2) for a in [45,135,225,315]]) | group("mast")
-aesa_panels = P([_pn | rot(0,0,a) | move(58.3,0,17.2) for a in [45,135,225,315]]) | group("mast")
-fire_control = L(union([cyl(0.3, 0.6, at=(58.7,0,20.05)), box(0.6,0.95,0.75,at=(58.7,0,20.5)), cyl(0.6, 0.3, axis="x", at=(59.05,0,20.45))])) | group("mast")
-topmast = L(union([cyl(0.06, 3.2, at=(57.95,0,21.3)), box(0.08,1.9,0.08,at=(57.95,0,21.9)), box(0.08,1.2,0.08,at=(57.95,0,22.5)), cyl(0.05, 8.9, at=(55.8,0,15.4))])) | group("mast")
+# Two tiers: a long deckhouse, then a tower whose four array faces look ahead, abeam and astern.
+def rc4(x0, x1, w, z) = (z, rc(x0, x1, w))
+mast_platform = G(loft([rc4(55.5, 63.5, 2.5, 10.9), rc4(55.9, 62.7, 1.85, 14.2)])) | group("mast")
+mast = G(loft([rc4(56.0, 60.5, 1.8, 14.15), rc4(56.6, 59.5, 1.1, 15.9), rc4(57.3, 59.4, 1.05, 18.3)])) | group("mast")
+mast_cap = G(union([loft([rc4(57.2, 59.6, 1.2, 18.25), rc4(57.2, 59.6, 1.2, 18.45)]), loft([rc4(57.25, 59.15, 0.75, 18.4), rc4(57.35, 59.05, 0.65, 19.6)]), box(1.7, 0.16, 0.16, at=(56.55,0,19.15)), cyl(0.07, 0.3, at=(56.45,0,19.35)), sphere(0.2, at=(56.45,0,19.6))])) | group("mast")
+_fr = box(0.12, 1.55, 1.55)
+_pn = box(0.12, 1.3, 1.3)
+# (yaw, face x/y at z=17.2, tilt back)
+_faces = [(0, 59.45, 0, -2.4), (180, 56.98, 0, -16.3), (90, 58.3, 1.07, -1.2), (270, 58.3, -1.07, -1.2)]
+aesa_frames = L([_fr | rot(0,t,0) | rot(0,0,a) | move(x,y,17.2) for (a,x,y,t) in _faces]) | group("mast")
+aesa_panels = P([_pn | rot(0,t,0) | rot(0,0,a) | move(x+0.07*cos(a*pi/180), y+0.07*sin(a*pi/180), 17.2) for (a,x,y,t) in _faces]) | group("mast")
+fire_control = L(union([cyl(0.3, 0.55, at=(58.65,0,19.85)), box(0.45,0.75,0.85,at=(58.65,0,20.475))])) | group("mast")
+topmast = L(union([cyl(0.06, 3.4, at=(57.75,0,21.2)), box(0.08,1.9,0.08,at=(57.75,0,21.9)), box(0.08,1.2,0.08,at=(57.75,0,22.5)), cyl(0.05, 8.9, at=(55.8,0,15.4))])) | group("mast")
 nav_radar = W(union([cyl(0.2, 0.6, at=(62.4,0,14.45)), box(0.28, 2.6, 0.26, at=(62.4,0,14.8))])) | group("mast")
 def dome(x, y, z, r) = union([cyl(r*0.35, 0.9, at=(x,y,z+0.4)), cyl(r, r, at=(x,y,z+0.7+r/2)), sphere(r, at=(x,y,z+0.7+r))])
 radomes = W([dome(64.7, 2.9, 11, 0.62), dome(64.7, -2.9, 11, 0.62), dome(58.6, 4.0, 11, 0.42), dome(58.6, -4.0, 11, 0.42)]) | group("mast")
-mast_domes = L(union([box(0.9, 1.4, 0.15, at=(58.3, 2.35, 14.4)), cyl(0.36, 0.8, at=(58.3, 2.6, 14.85)), sphere(0.36, at=(58.3, 2.6, 15.25))]) | mirror(y)) | group("mast")
+mast_domes = L(union([box(0.9, 1.2, 0.15, at=(58.3, 1.9, 14.45)), cyl(0.36, 0.8, at=(58.3, 2.1, 14.9)), sphere(0.36, at=(58.3, 2.1, 15.3))]) | mirror(y)) | group("mast")
 esm_boxes = L(union([cyl(0.3, 0.5, at=(55.4, 3.9, 11.25)), box(1.4, 1.2, 1.0, at=(55.4, 3.9, 11.9))]) | mirror(y)) | group("mast")
 whips = L([cyl(0.05, h, at=(x, y, 11+h/2)) for (x, y, h) in [(63.6, 5.2, 8.6), (63.6, -5.2, 8.6), (62.6, 5.2, 5.6), (62.6, -5.2, 5.6)]]) | group("mast")
 
