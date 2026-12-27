@@ -40,6 +40,8 @@ Positions are about ±0.1 m on the right side and ±0.2 m on the left side and r
 | Upper hull side lower edge above ground | 1.30, rising to 1.32 at x 2.55, then down to the knee |
 | Nose lip corner (x, y, z) | 3.94, ±0.91, 1.28 |
 | Chin corner, front of first wheel | 3.21, ±1.24, 0.59 |
+| Driver's window, left side only (x; y) | 2.80 to 3.14; +0.31 to +0.89 |
+| Engine deck louvres, right side, no window (x; y) | 2.82 to 3.25; -0.65 to +0.13 |
 | Knee, where chin facet meets hull side | 2.86, ±1.40, 1.14 |
 | Nose deck top edge, side profile (x, z) | 2.45, 2.15; 2.86, 1.87; 3.10, 1.70; 3.70, 1.40; 3.94, 1.36 |
 | Lower front plate angle from horizontal | 43.8 deg |
@@ -98,7 +100,7 @@ Files in `print/` are 1:35, in millimetres, one colour, with z = 0 at the ground
 
 | Model | Size x, y, z (mm) | STL triangles |
 |---|---|---|
-| `xtc_03` | 229.3 x 95.4 x 124.1 | 104,056 |
+| `xtc_03` | 229.3 x 95.4 x 124.1 | 103,946 |
 
 - One union body, checked with `sculta inspect`: WT=ok, NM=0.
 - Camouflage and markings (parts named `paint_*`) are left out of the print files.
