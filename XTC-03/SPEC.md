@@ -37,10 +37,11 @@ Positions are about ±0.1 m on the right side and ±0.2 m on the left side and r
 | Axle x positions (front to rear) | 2.35, 1.05, -0.50, -1.67 |
 | Tyre outside radius | 0.56 (tyre sidewall reads 13.00-18) |
 | Tyre centre y | ±1.26 |
-| Upper hull side lower edge above ground | 1.30 |
+| Upper hull side lower edge above ground | 1.30, rising to 1.32 at x 2.55, then down to the knee |
 | Nose lip corner (x, y, z) | 3.94, ±0.91, 1.28 |
 | Chin corner, front of first wheel | 3.21, ±1.24, 0.59 |
-| Knee, where chin facet meets hull side | 2.90, ±1.40, 1.12 |
+| Knee, where chin facet meets hull side | 2.86, ±1.40, 1.14 |
+| Nose deck top edge, side profile (x, z) | 2.45, 2.15; 2.86, 1.87; 3.10, 1.70; 3.70, 1.40; 3.94, 1.36 |
 | Lower front plate angle from horizontal | 43.8 deg |
 | Roof deck height | 2.15 to 2.17 |
 | Turret roof height | 2.60 |
@@ -53,7 +54,8 @@ Positions are about ±0.1 m on the right side and ±0.2 m on the left side and r
 - **Scale, held out.** The length (7.88 m) fixed the scale. A second solve fixed it from the 2.985 m width
   instead, with the length free, and gave 7.66 ±0.4 m (2.8 % short). This assumes the side rails mark full width.
 - **Nose.** The corners above come from a second solve with six added points. Left and right chin corners agree
-  within 6 cm. Two left-side picks did not fit, so the left side mirrors the right. A separate flattening of the
+  within 6 cm. Two left-side picks did not fit, so the left side mirrors the right. Projected into the two
+  side photos, the side edge and chin corners land within 25 px (about 7 cm), mostly within 11 px. A separate flattening of the
   front photo shows the plate edges within a few cm of the modelled outline.
 - **Model against published size.** Hull and stern are 7.88 x 3.00 m. The rear stowage bins reach 3.34 m, antennas 4.34 m.
   The turret roof is 2.60 m against a published height of 2.65 m.
@@ -96,7 +98,7 @@ Files in `print/` are 1:35, in millimetres, one colour, with z = 0 at the ground
 
 | Model | Size x, y, z (mm) | STL triangles |
 |---|---|---|
-| `xtc_03` | 229.3 x 95.4 x 124.1 | 103,348 |
+| `xtc_03` | 229.3 x 95.4 x 124.1 | 104,056 |
 
 - One union body, checked with `sculta inspect`: WT=ok, NM=0.
 - Camouflage and markings (parts named `paint_*`) are left out of the print files.
