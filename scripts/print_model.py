@@ -1,7 +1,7 @@
 """Build the print source for export.sh. Uses only the standard library.
 
 expand <src>               write <src> to stdout with every inst() turned into real parts
-union <scene.json> <N> <S> write the statements that union all parts into N bodies at 1:S
+union <scene.json> <N> <S> write the statements that union all parts except paint_* into N bodies at 1:S
 """
 import ast
 import json
@@ -40,7 +40,8 @@ def union(path, bodies, scale):
     lost = "\ninstances:" in scene["text"] or any("not a scene part" in w for w in scene["warnings"])
     if lost:
         sys.exit("some geometry is not a scene part; the print file would miss it")
-    parts = scene["parts"]
+    # paint_* parts are colour only (camouflage, markings): thin shells that add nothing to a print.
+    parts = {n: p for n, p in scene["parts"].items() if not n.startswith("paint_")}
     if bodies == 1:
         print("print_model = union([%s]) | scale(1000/%s)" % (", ".join(parts), scale))
         return
@@ -53,7 +54,7 @@ def union(path, bodies, scale):
         seen += parts[name]["faces"]
     for i, names in enumerate(bins, 1):
         print("print_model_%d = union([%s]) | scale(1000/%s)" % (i, ", ".join(names), scale))
-    for name in parts:
+    for name in scene["parts"]:
         print('del("%s")' % name)
 
 
