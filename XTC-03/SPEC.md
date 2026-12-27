@@ -69,7 +69,10 @@ Positions are about ±0.1 m on the right side and ±0.2 m on the left side and r
 ## 3. Estimated or weak
 
 - Belly, lower hull and keel cross-section: mostly hidden behind wheels and rocks.
-- Stern face, stern extension and waterjets: seen only obliquely from the right.
+- Stern face and stern extension: seen only obliquely from the right.
+- **Waterjets.** Parallel to the hull: grilled intake in front, open steering nozzle aft. Direction and both ends are
+  clear in close-ups from sources 13 and 14. Position and size are read from the two solved side photos, to about
+  5 cm. The left unit mirrors the right. Mounting bracket and steering linkage are simplified.
 - Roof hatches and the roof deck half-width: seen at grazing angles.
 - Left-side positions assume mirror symmetry with the right side.
 - Turret is an 18-sided cone. The launcher mount and cannon mount are simplified.
