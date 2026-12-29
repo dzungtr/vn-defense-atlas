@@ -8,8 +8,9 @@ ladder/vent fittings, sights, dazzlers and smoke launchers are modelled.
 The T-1 is the first light tank designed and built in Vietnam. The prototype was made by
 **Z125 Factory** (General Department of Defence Industry) and shown publicly at
 **VIDEX 2026**, Gia Lam Airport, Hanoi, 10-13 December 2026 (sources 3-6, 10). It is an
-amphibious tracked vehicle with a boat-shaped bow, a folding trim vane, seven road wheels
-per side and twin water-jet outlets at the stern.
+amphibious tracked vehicle with a boat-shaped bow, a folding trim vane, six road wheels
+per side and twin water-jet outlets at the stern. Reviewer feedback corrected the wheel count
+and the bow profile from side and 45-degree photo comparisons (section 4).
 
 ## Files
 
@@ -41,12 +42,13 @@ published source for the dimensions and performance figures.
 | Secondary armament | 7.62 mm PKT coaxial, remotely controlled 12.7 mm NSV on the turret roof, smoke grenade launchers | yes (coax, RCWS with sight, 4+4 smoke tubes) |
 | Protection | STANAG 4569 level 4 ballistic / level 2 mine (board); source 4 gives bow level 4, turret level 3, sides level 2 | no (external shape only) |
 | Systems | stabilized fire control, automatic target tracking, panoramic commander's sight, gunner's day/night sight, laser warning, smoke/counter-UAV jammers, 24,000 BTU air conditioning | yes (sight heads, dazzlers, laser sensors, antenna) |
-| Suspension | torsion bars, 7 pairs of rubber-tyred road wheels | yes (7 wheels per side, idler, sprocket, 4 return rollers) |
+| Suspension | torsion bars; published as 7 pairs of rubber-tyred road wheels | **6 wheels per side** in the model, plus front idler, rear sprocket and 4 return rollers (see section 4) |
 
 ## 2. Measured from photos
 
 The geometry in `t_1.sculta` was reconstructed from the VIDEX 2026 and factory trial
-photographs in sources 7, 10, 11, 16 and 20. No photo measurements or camera solves are in
+photographs in sources 7, 10, 11, 16 and 20. The road-wheel count and bow profile were
+revised after side and 45-degree comparisons. No photo measurements or camera solves are in
 the repository, so the values below are **read back from the model** and checked by eye
 against those photos: they are model dimensions, not independent measurements, and no
 quantitative error estimate is available.
@@ -54,14 +56,15 @@ quantitative error estimate is available.
 | Item | Value (m) |
 |---|---|
 | Hull plan / hull body height | 8.00 x 3.20 / z 0.38 to 1.60 |
-| Road wheel x positions (front to rear) | 1.87, 1.09, 0.31, -0.47, -1.25, -2.03, -2.81; spacing 0.78 |
+| Road wheel x positions (front to rear) | 1.95, 1.05, 0.15, -0.75, -1.65, -2.55; spacing 0.90 |
 | Idler / sprocket centre x | +3.05 / -3.50; four return rollers per side |
 | Track belt, x span / y centres / top height | -3.98 to 3.51 / ±1.34 / 0.96 |
 | Turret bounding box / roof height | 2.60 x 2.28 x 0.77, z 1.53 to 2.30 |
 | Gun elevation as displayed / muzzle centre | 12.5 deg, about x 5.03, z 2.82; tube 3.80 from trunnion |
-| Folded trim vane over the bow | x 2.52 to 4.03, width 2.50, z 1.58 to 1.67 |
+| Folded trim vane over the bow | x 2.52 to 4.03, width 2.66, z 1.60 to 1.65 |
+| Bow front shield | broad sloped plate: x 4.00 upper lip z 1.60, y ±1.30; lower lip z 1.10, y ±0.95; plate runs back to x 3.30, z 0.52 |
 | Twin water-jet outlets, stern | x -4.00, y ±1.16, z 0.91, outer diameter 0.57 |
-| Markings | red/yellow star discs on both turret sides, `CNQP` discs on both hull sides, two `T-1` plates on the bow |
+| Markings | red/yellow star discs on both turret sides, `CNQP` discs on both hull sides, two `T-1` plates at x 4.00, y ±0.85, z 1.30 |
 | Antenna tip / RCWS sight top | z 3.045 / 3.000 |
 
 Checks: the asserts at the end of `t_1.sculta` hold the 8.00 m hull length, 3.20 m hull
@@ -83,6 +86,11 @@ patterns are invented.
 
 ## 4. Conflicts with published figures
 
+- **Road-wheel count.** Published sources say seven pairs (12, 19, 21, 23). The clean VIDEX side
+  views in sources 7, 11 and 16 and the trial side view in source 20 show **six large road wheels**
+  per side, plus a six-hole front idler and a toothed rear sprocket; some oblique views can look
+  like seven where the frontmost wheel is hidden. The model follows the photos and reviewer feedback:
+  six road wheels per side.
 - **Height.** 2.300 m on the VIDEX board (sources 8-11, 17) vs 3.062 m in both Wikipedia infoboxes (19, 21).
   The latter probably includes the roof equipment: the model's turret roof is at 2.300 m and its
   antenna reaches 3.045 m. No source states the measurement convention, so this is an inference.
@@ -107,6 +115,7 @@ patterns are invented.
 - Wheels are level; the exhibit rests on rocks with the suspension at different heights.
 - Small stencilling, bolt heads and the `CNQP` disc text are simplified or omitted.
 - Turret, hull edges and fender brackets are faceted approximations of welded plate.
+- The broad bow shield is faceted and its two `T-1` badges are redrawn; the folded trim vane is a thin slab.
 - A clear stern, underside and top view would improve the water jets, lower hull and roof fittings most.
 
 ## Print notes
@@ -116,13 +125,13 @@ They are a union of all non-`paint_*` parts and are **not print-ready**.
 
 | Model | Size x, y, z (mm) | STL triangles |
 |---|---|---|
-| `t_1` | 264.4 x 92.7 x 87.0 | 49,702 |
+| `t_1` | 264.4 x 92.7 x 87.0 | 46,674 |
 
 - The size includes the elevated gun (x to 144.3 mm) and the aerial (z to 87.0 mm); the hull alone is 228.6 x 91.4 mm.
 - Camouflage and markings (`paint_*` parts) are colour-only shells and are left out of the print files.
 - The union is one STL body but **24 disconnected shells**: sensors, sight heads, smoke tubes, wire
   baskets, aerial and other small fittings are loose. Fuse or glue them in a slicer.
-- `sculta inspect` on `print/t_1.stl` reports **WT=BAD, 9 non-manifold edges, 12 non-manifold
+- `sculta inspect` on `print/t_1.stl` reports **WT=BAD, 8 non-manifold edges, 0 non-manifold
   vertices and inconsistent winding**; the generator's union already has 5 internal non-manifold
   edges. `sculta convert --repair` reduces NM to zero but the repaired mesh is still not
   watertight. The `vfx/` files are clean (WT=ok, NM=0).
