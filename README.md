@@ -13,6 +13,7 @@ English | [Tiếng Việt](README.vi.md)
 | [VSS-01](VSS-01/) | Tia Chớp missile, carried by the VSSL-01 |
 | [XTC-03](XTC-03/) | 8x8 amphibious armoured personnel carrier |
 | [VT-H1](VT-H1/) | Light utility helicopter, as flown on its maiden flight |
+| [VT-H1-CONCEPT](VT-H1-CONCEPT/) | Speculative VT-H1 variants: utility, combat, maritime (not real products) |
 
 ## Using the models
 
@@ -23,7 +24,7 @@ Each asset folder has a `preview.png` and two sets of files:
 | `print/` | STL, 3MF | Scaled, in millimetres | 3D printing |
 | `vfx/` | GLB, USDZ | Full scale, in metres, with materials | Rendering, games, AR |
 
-`HVSN` prints at 1:350. `VSSL-01`, `VSS-01`, `XTC-03` and `VT-H1` print at 1:35, so they fit together as a set.
+`HVSN` prints at 1:350. `VSSL-01`, `VSS-01`, `XTC-03`, `VT-H1` and `VT-H1-CONCEPT` print at 1:35, so they fit together as a set.
 
 **The print files are not print-ready.** They contain loose pieces and details too thin to print at scale.
 Read "Print notes" in the asset's `SPEC.md` before slicing.
