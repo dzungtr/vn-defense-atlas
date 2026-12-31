@@ -44,6 +44,11 @@ Units are metres, Z up. Nose = +X, aircraft left = +Y, ground z = 0, x = 0 at th
 **All versions:** engine cowling and mast fairing, tail shaft covers, sliding cabin doors, glazed chin windows,
 wire cutters, antennas, lights, steps and paint.
 
+**Fine detail, all versions:** rivet lines, panel seams, cowl latches, intake mesh, rotor-head and tail-rotor links and bolts,
+blade root doublers, static wicks, skid fittings, cockpit screens and controls, seat belts, cabin tie-downs and
+Vietnamese warning labels. These follow common helicopter practice. Their positions, counts and wording are invented,
+not read from photos of the VT-H1.
+
 **Combat and maritime only:** the nose is reshaped to carry the turret, and the chin windows move to its sides. This is no
 longer the prototype's nose shape.
 
@@ -92,15 +97,15 @@ Files in `print/` are 1:35, in millimetres, one colour, with z = 0 at the ground
 
 | Model | Size x, y, z (mm) | STL triangles |
 |---|---|---|
-| `vt_h1_utility` | 487.2 x 82.9 x 119.4 | 52,510 |
-| `vt_h1_combat` | 487.2 x 117.6 x 119.4 | 73,592 |
-| `vt_h1_maritime` | 487.2 x 94.8 x 119.4 | 71,910 |
+| `vt_h1_utility` | 487.2 x 82.9 x 119.4 | 70,164 |
+| `vt_h1_combat` | 487.2 x 117.6 x 119.5 | 98,084 |
+| `vt_h1_maritime` | 487.2 x 95.0 x 119.4 | 109,806 |
 
 - Checked with `sculta inspect`: WT=ok, NM=0 for all three.
-- Each is one connected body. Maritime also has one tiny sealed void.
-- Paint and markings (parts named `paint_*`) are left out of the print files.
-- The union shifts some vertices by up to 2.7 mm at full scale (0.08 mm at 1:35).
-- Glazing, antennas, sonar cable, hoist cable and gun barrel are too thin to print reliably at 1:35.
+- Each is one connected body.
+- Paint, markings, rivets, seams and mesh (parts named `paint_*`) are left out of the print files.
+- The union shifts some vertices by up to 3.3 mm at full scale (0.09 mm at 1:35).
+- Glazing, antennas, small bolts and links, sonar cable, hoist cable and gun barrel are too thin to print reliably at 1:35.
 
 ## Sources
 
