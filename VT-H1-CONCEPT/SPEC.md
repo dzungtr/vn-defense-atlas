@@ -24,6 +24,7 @@ Units are metres, Z up. Nose = +X, aircraft left = +Y, ground z = 0, x = 0 at th
 | Airframe, rotors, skids | same geometry as `../VT-H1/` (UH-1H sizes) | see its `SPEC.md` |
 | TĐH-10B missile: range 0.5 to 10 km, tube-launched, laser homing, in development | made by the Academy of Military Science and Technology (AMST), not Viettel | 1 |
 | NSV-type 12.7 mm machine gun, made in Vietnam by factory Z111 since 2004 | gun 1.56 m long, 25 kg (Soviet NSV figures) | 8, 9 |
+| Viettel VRW-V12 remote weapon station: takes 12.7 mm NSV or DShK, turns 360°, elevation -10° to 75° | for vehicles and fixed posts | 10 |
 | VTUAV-MALE can carry EO/IR, radar and light missiles | yes | 2, 3 |
 | AB-212ASW precedent for a dipping sonar and hoist on this airframe family | yes | 4 |
 | UH-1N naval version: sonar winch on the left side | yes | 5 |
@@ -34,6 +35,7 @@ Units are metres, Z up. Nose = +X, aircraft left = +Y, ground z = 0, x = 0 at th
 |---|---|---|
 | Viettel EO/IR ball turret | VTUAV-MALE nose, VIDEX 2026 (3) | 0.42 m diameter |
 | TĐH-10B missile: gold and black body, glass seeker dome, two sets of four fins | VIDEX 2026 display (1) | 1.65 m long, 0.13 m diameter; proportions measured from one photo, size estimated |
+| Viettel VRW-V12: forked body, slotted gun shroud, box muzzle brake, side cylinder, ammunition box | VIDEX 2026 stand (10) | body 0.46 m wide, gun about 1.45 m long |
 | Nose layout: long blunt snout, turret at its tip under a flat brow | KAI LAH-1 prototypes (7) | snout about 0.36 m longer than the prototype nose; tip of brow at x = 4.42 |
 | Green, brown and dark-green camouflage | Viettel vehicles (6) | pattern invented |
 
@@ -49,7 +51,7 @@ longer the prototype's nose shape.
 |---|---|---|---|
 | Sensors | nose weather radar | nose-tip EO/IR turret | belly SAR search radar, nose-tip EO/IR turret, ESM |
 | Submarine search | none | none | dipping sonar (left door), 8 sonobuoy tubes (right) |
-| Weapons | none | one mount per side, each with 2 TĐH-10B missiles; 12.7 mm chin gun turret | none |
+| Weapons | none | one mount per side, each with 2 TĐH-10B missiles; 12.7 mm VRW-V12 type chin gun | none |
 | Protection | none | exhaust suppressor, IR jammer, flares, warning sensors | none |
 | Other | troop seats, cargo hook | troop seats | operator console, rescue hoist, searchlight, flotation bags |
 
@@ -78,7 +80,8 @@ centre of gravity about 0.18 m forward at 4,000 kg. A real design would need amm
 - The skids and flotation bags would block part of the radar's view. This was not analysed.
 - The maritime version finds and tracks submarines but carries no weapon to attack them.
 - "SAR radar" is read as synthetic aperture radar. The hoist covers search and rescue.
-- The chin gun turret is invented. No Vietnamese helicopter gun turret was found. Recoil and swing limits were not analysed.
+- The VRW-V12 is a ground station. Hanging it under a helicopter is invented here. Its own sight is left off because the nose
+  EO/IR turret does that job. Recoil, swing limits and the real station's weight were not analysed.
 - The TĐH-10B is shown as a coastal-defence missile fired from a tube. A helicopter version is invented here: open rails,
   fins already unfolded. Weapon release clearances, balance and airflow were not analysed.
 - The sonar body is shown partly lowered. In transit it would be pulled up into its seat.
@@ -90,7 +93,7 @@ Files in `print/` are 1:35, in millimetres, one colour, with z = 0 at the ground
 | Model | Size x, y, z (mm) | STL triangles |
 |---|---|---|
 | `vt_h1_utility` | 487.2 x 82.9 x 119.4 | 52,510 |
-| `vt_h1_combat` | 487.2 x 117.6 x 119.4 | 69,422 |
+| `vt_h1_combat` | 487.2 x 117.6 x 119.4 | 73,592 |
 | `vt_h1_maritime` | 487.2 x 94.8 x 119.4 | 71,910 |
 
 - Checked with `sculta inspect`: WT=ok, NM=0 for all three.
@@ -112,5 +115,6 @@ Accessed 2026-12-31.
 7. https://en.wikipedia.org/wiki/KAI_LAH-1_Miron
 8. https://thanhnien.vn/quan-doi-san-xuat-nhieu-vu-khi-hoa-luc-bo-binh-moi-185241217150231731.htm
 9. https://en.wikipedia.org/wiki/NSV_machine_gun
+10. https://tamdamedia.eu/viet-nam-trinh-lang-bo-kit-bien-bom-thuong-thanh-bom-thong-minh-
 
 Reference photos are third-party and are not included in this repository. No photo, crop or overlay is included either.
