@@ -11,7 +11,7 @@ Units are metres, Z up. Nose = +X, aircraft left = +Y, ground z = 0, x = 0 at th
 | File | Concept |
 |---|---|
 | `vt_h1_utility.sculta` | Finished production utility helicopter |
-| `vt_h1_combat.sculta` | Armed version with nose EO/IR and four TĐH-10B missiles; doors closed |
+| `vt_h1_combat.sculta` | Armed version with nose EO/IR, 12.7 mm chin gun and four TĐH-10B missiles; doors closed |
 | `vt_h1_maritime.sculta` | Maritime patrol, submarine search first; unarmed |
 | `preview.png` | Quad view of the combat version |
 | `print/`, `vfx/` | 1:35 STL and 3MF; full-scale GLB and USDZ, for each version |
@@ -23,6 +23,7 @@ Units are metres, Z up. Nose = +X, aircraft left = +Y, ground z = 0, x = 0 at th
 |---|---|---|
 | Airframe, rotors, skids | same geometry as `../VT-H1/` (UH-1H sizes) | see its `SPEC.md` |
 | TĐH-10B missile: range 0.5 to 10 km, tube-launched, laser homing, in development | made by the Academy of Military Science and Technology (AMST), not Viettel | 1 |
+| NSV-type 12.7 mm machine gun, made in Vietnam by factory Z111 since 2004 | gun 1.56 m long, 25 kg (Soviet NSV figures) | 8, 9 |
 | VTUAV-MALE can carry EO/IR, radar and light missiles | yes | 2, 3 |
 | AB-212ASW precedent for a dipping sonar and hoist on this airframe family | yes | 4 |
 | UH-1N naval version: sonar winch on the left side | yes | 5 |
@@ -48,7 +49,7 @@ longer the prototype's nose shape.
 |---|---|---|---|
 | Sensors | nose weather radar | nose-tip EO/IR turret | belly SAR search radar, nose-tip EO/IR turret, ESM |
 | Submarine search | none | none | dipping sonar (left door), 8 sonobuoy tubes (right) |
-| Weapons | none | one mount per side, each with 2 TĐH-10B missiles | none |
+| Weapons | none | one mount per side, each with 2 TĐH-10B missiles; 12.7 mm chin gun turret | none |
 | Protection | none | exhaust suppressor, IR jammer, flares, warning sensors | none |
 | Other | troop seats, cargo hook | troop seats | operator console, rescue hoist, searchlight, flotation bags |
 
@@ -61,11 +62,12 @@ Estimates in kg, to test whether each fit is plausible. The base uses commonly q
 |---|---|---|
 | Empty aircraft | 2,365 | 2,365 |
 | Mission kit | 200 | 530 (sonar 200, buoys 100, radar and other 230) |
-| Weapons | 200 (missile weight is not published) | 0 |
+| Weapons | 400 (missiles and racks 200, gun turret and ammunition 200) | 0 |
 | Crew | 180 (2) | 360 (4) |
-| **Left for fuel and load** | **about 1,360** | **about 1,050** |
+| **Left for fuel and load** | **about 1,160** | **about 1,050** |
 
-The turret and longer nose move weight forward. Balance was not checked.
+The EO/IR turret, chin gun and longer nose move weight forward. As a rough guide, 200 kg at the gun position moves the
+centre of gravity about 0.18 m forward at 4,000 kg. A real design would need ammunition or electronics placed aft.
 
 ## 5. Not known or simplified
 
@@ -76,6 +78,7 @@ The turret and longer nose move weight forward. Balance was not checked.
 - The skids and flotation bags would block part of the radar's view. This was not analysed.
 - The maritime version finds and tracks submarines but carries no weapon to attack them.
 - "SAR radar" is read as synthetic aperture radar. The hoist covers search and rescue.
+- The chin gun turret is invented. No Vietnamese helicopter gun turret was found. Recoil and swing limits were not analysed.
 - The TĐH-10B is shown as a coastal-defence missile fired from a tube. A helicopter version is invented here: open rails,
   fins already unfolded. Weapon release clearances, balance and airflow were not analysed.
 - The sonar body is shown partly lowered. In transit it would be pulled up into its seat.
@@ -87,14 +90,14 @@ Files in `print/` are 1:35, in millimetres, one colour, with z = 0 at the ground
 | Model | Size x, y, z (mm) | STL triangles |
 |---|---|---|
 | `vt_h1_utility` | 487.2 x 82.9 x 119.4 | 52,510 |
-| `vt_h1_combat` | 487.2 x 117.6 x 119.5 | 67,760 |
+| `vt_h1_combat` | 487.2 x 117.6 x 119.4 | 69,422 |
 | `vt_h1_maritime` | 487.2 x 94.8 x 119.4 | 71,910 |
 
 - Checked with `sculta inspect`: WT=ok, NM=0 for all three.
 - Each is one connected body. Maritime also has one tiny sealed void.
 - Paint and markings (parts named `paint_*`) are left out of the print files.
 - The union shifts some vertices by up to 2.7 mm at full scale (0.08 mm at 1:35).
-- Glazing, antennas, sonar cable and hoist cable are too thin to print reliably at 1:35.
+- Glazing, antennas, sonar cable, hoist cable and gun barrel are too thin to print reliably at 1:35.
 
 ## Sources
 
@@ -107,5 +110,7 @@ Accessed 2026-12-31.
 5. https://en.wikipedia.org/wiki/Bell_UH-1N_Twin_Huey
 6. https://tuoitre.vn/nld/ngam-dan-ten-lua-doi-ham-song-hong-ten-lua-s-125-vt-tai-trien-lam-thanh-tuu-dat-nuoc-196250828105521379.htm
 7. https://en.wikipedia.org/wiki/KAI_LAH-1_Miron
+8. https://thanhnien.vn/quan-doi-san-xuat-nhieu-vu-khi-hoa-luc-bo-binh-moi-185241217150231731.htm
+9. https://en.wikipedia.org/wiki/NSV_machine_gun
 
 Reference photos are third-party and are not included in this repository. No photo, crop or overlay is included either.
