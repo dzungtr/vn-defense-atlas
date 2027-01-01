@@ -2,7 +2,7 @@
 
 "Unmanned attack boat with integrated UAV", designed 2026, shown at VDE 2026. The placard says it carries two drones.
 External appearance only. Units are metres, Z up, bow = +X, port = +Y, x = 0 at mid-length.
-z = 0 at the bottom of the keel at the transom.
+z = 0 at the lowest point of the keel.
 
 ## Files
 
@@ -30,27 +30,43 @@ and others show a quadcopter inside; neither the open state nor the drones are m
 
 ## 2. Measured from photos
 
-Camera solve: 4 views (Thanh Nien, Tien Phong, Dan Tri, vietnam.vn gallery), 15 points, 12 of 12 starts
-agree, median error 0.4 to 1.3 px. Two points of the fourth view were dropped after large residuals.
-Length and stern width fix the scale. Deck edge, lid and name-board positions were back-projected from
-these views. Overlays were checked for outline, rail, name board and gantry.
-The transom was compared by eye with a Dan Tri stern photo. That photo has no name board: it is assigned
-to XKNL-02 by the satellite dish and the boats visible beside it (an inference).
-About 13 photos were used; the other views are tied to the name board or an article caption.
+Joint solve of camera positions, lens distortion, points and mirrored hull lines (rail, chine, keel, deck edge)
+over 7 views (Thanh Nien, Tien Phong, Dan Tri, vietnam.vn, VnExpress). Median error 0.5 to 1.1 per 1000 px of image width. Largest single misses are about 10 per 1000.
+The model was overlaid on the distortion-corrected photos and checked for outline and inner edges.
+
+**Beam check.** Length fixes the scale. With the beam left free the photos give 1.59 m against the published 1.60 m.
+Imposing the published beam leaves the fit unchanged, so the two are compatible, and the model uses the published one.
+
+| Item | Value (m) |
+|---|---|
+| Top of the forward drone-bay lid | 0.91 |
+| Camera gantry beam top | 1.03 |
+| Whip tips | 1.50 |
+| Satellite terminal | x -2.70 to -1.90, z 0.88-0.95 |
+
+This boat now has its own measured hull lines; the first version reused XKNL-01's. The stern transom photo has no
+name board. It is assigned to XKNL-02 by the dish and the boats visible beside it (an inference).
 
 ## 3. Estimated
 
-- **What "height 0.95 m" refers to is not stated.** The model takes it to the top of the camera gantry beam
-  and sets the beam there, so the assert does not test it.
-- Hull lines are those measured on XKNL-01, stretched to this boat's size, with its own sheer and deck edge.
-- Underwater hull, deck fittings, hinges and bolts, dish underside, jet details.
-- Badges are simplified; lettering is a drawn block font.
+- **What "height 0.95 m" refers to is not stated.** The model compares it with keel to drone-bay lid top, which
+  measures 0.91 m (assert tolerance 0.05). The gantry beam is higher, at 1.03 m.
+- Keel line aft of about x = -1.5 and the strakes, seen mostly between trailer rollers.
+- Dish underside, jet recess interior, hinge and bolt details.
 
 ## 4. Known differences
 
-- The water-jet cover lacks its ribbed surface.
-- The round emblem is shown on both sides; some photos do not have it.
+- In the stern view the camera and gantry sit slightly higher than in the photo.
+- Jet unit and maker's plate are simplified.
 - The trailer and survey tripods are not modelled.
+
+## Markings
+
+Real font outlines fitted to letter boxes measured on the flattened side walls, laid on the wall as thin plates.
+The badges changed during the show. The model uses the last state photographed (VnExpress), both sides alike,
+stern to bow: HONGHA SHIPBUILDING plate, name, Military Ship Design Institute triangle, plain red disc
+"TỔNG CỤC CNQP". Earlier photos show only the plate and triangle, or a yellow-ringed
+round emblem in place of the red disc.
 
 ## Print notes
 
