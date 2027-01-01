@@ -25,8 +25,8 @@ From the display board (readable in source 3), repeated by the press (sources 1,
 | Item | Value | Used in model |
 |---|---|---|
 | Length overall | 3,400 mm | yes, it sets the scale |
-| Maximum hull diameter | 274 mm (H I Sutton gives 270 mm) | yes, see section 4 |
-| Antenna mast height | 750 mm | no, see section 4 |
+| Maximum hull diameter | 274 mm (H I Sutton gives 270 mm) | yes; the photos agree, see section 2 |
+| Antenna mast height | 750 mm | yes, top of the hull to the antenna tips; the photos agree |
 | Total mass | 145 kg | no |
 | Material | aluminium alloy | no |
 | Speed, maximum / cruise | 15 / 8 km/h | no |
@@ -34,60 +34,69 @@ From the display board (readable in source 3), repeated by the press (sources 1,
 
 ## 2. Measured from photos
 
-Camera positions were solved together with 15 3D feature points from five photos (sources 1, 4, 5, 6),
-with the length fixed at 3.4 m. 31 of 40 starts agreed. Median reprojection error was 0.8 to 5.2 px on
-images 940 to 2048 px wide. Positions along the length are about ±0.1 m and heights about ±0.05 m.
+Eight photos (bow, both bow quarters, stern and starboard quarter) were solved together for camera position,
+focal length and lens distortion. The hull was treated as a body of revolution and matched to its outline in each
+photo; joint screws and fittings seen in several photos were matched as points. Length was fixed at 3.4 m.
+Median error 0.03 to 0.08 % of image width; the worst picks are about 10 px, and one tail-outline pick is 29 px.
+Most random starts did not converge, so the later runs start from the best solution with small random changes.
 
 | Item | Value (m) |
 |---|---|
-| Mast x | 1.70 |
-| Camera head centre above the axis | 0.48 |
-| Antenna tips above the axis; half spread | 0.74; 0.11 |
-| Deck connector x | 1.30 |
-| Vertical fins: tip height above the axis; tip chord x | 0.31; 0.46 to 0.55 |
-| Horizontal planes: half span; root x | 0.28; 0.43 to 0.66 |
-| Section joints x | 0.62, 1.02, 1.07, 1.46, 1.49, 1.93, 2.47, 3.02 |
-| Duct diameter | 0.13 |
-| "YK-15C" lettering x | 2.65 to 3.00 |
+| Hull diameter, left free | 0.281 |
+| Nose curve: starts at x; shape | 3.157; blunt and full, no droop |
+| Nose window: width; height range about the axis | 0.134; +0.002 to -0.067 |
+| Section joints x | 0.693, 1.130, 1.617, 2.086, 2.563, 3.080 |
+| Side hatch ring lines x | 1.187, 1.562 |
+| Screw triples: spacing around the hull | 36 degrees |
+| Deck connector x; top above the axis | 1.452; 0.203 |
+| Mast: x range; section | 1.80 to 1.95; 0.14 x 0.04 |
+| Camera head: centre above the axis; x range | 0.553; 1.69 to 2.01 |
+| Antenna tips: above the axis; half spread | 0.89; 0.12 |
+| Fins and planes: tip from the axis; root x; tip x | 0.36; 0.52 to 0.71; 0.51 to 0.62 |
+| Duct: diameter; x range | 0.144; 0 to 0.06 |
+| Institute badge centre x, port; starboard | 2.986; 2.656 |
+| "YK-15C" lettering x, port; starboard | 2.59 to 2.90; 2.75 to 3.05 |
+| Round emblem (port) and red roundel (starboard): centre x; diameter | 2.46; 0.14 to 0.145 |
 
-Nose curve, duct, propeller, camera head, nose window and markings were proportioned by eye from
-close-up photos (sources 4, 7).
+Positions repeat between photos to about 0.01 m. Small fittings and blade shapes are good to a few millimetres at best.
 
 ### Checks
 
-- The model was rendered through the five solved cameras and compared by eye. Mast, fins, joints and
-  lettering fall on the photos to within a few pixels. The overlays are not in the repository.
-- The makers' side-view graphic (source 2) agrees on the order and rough position of the mast, deck
-  connector and joints. It was not used for dimensions: its length to diameter ratio is not the published one.
+- **Diameter.** Left free, the solve gives 0.281 m. Leaving out one photo at a time gives 0.262 to 0.288 m.
+  With the diameter held, 0.24 m fits clearly worse and 0.26 m somewhat worse, while 0.274 and 0.29 m fit about as well as the free value.
+  The published 0.274 m is therefore consistent with the photos, and the model uses it.
+- **Mast height.** Not used in the solve. The antenna tips come out 0.75 m above the top of the hull, which is the published figure.
+- The model was rendered through all eight cameras and compared as outlines, side by side and in close-up.
+  Outlines follow the photos to within about 0.01 m, except at the mast foot and connector seat (up to about 0.02 m).
+  The overlays are not in the repository.
 - `sculta inspect` on the GLB and STL files: WT=ok, NM=0.
-- The asserts at the end of the model hold the published length and diameter. They do not test the shape.
+- The asserts at the end of the model hold the published length, diameter and mast height. They do not test the shape.
 
 ## 3. Estimated or weak
 
-- **Underside.** The cradle hides most of it. The small fairing under the hull near x = 1.4 is seen in one photo;
-  its size is estimated.
-- **Lower fin.** Only partly visible behind the cradle. It is modelled as the mirror of the upper fin, as the
+- **Underside.** The cradle hides most of it. The shallow fairing under the hull near x = 1.5 is seen in one photo;
+  its width and aft end are estimated. Screws on the lower half continue the visible pattern.
+- **Lower fin.** Only its root is visible behind the cradle. It is modelled as the mirror of the upper fin, as the
   makers' graphic draws it.
-- **Nose.** No true side view. The underside of the nose is drawn fuller than the top.
-- **Top view.** None. Plane outlines come from oblique and stern views.
-- Screw heads, joints and the side panel line are simplified. The screws are placed in a regular pattern.
-- Logos and lettering are redrawn with simple shapes. The small lettering under the institute badge is left out.
-- The paint is a light warm grey; it looks beige in overcast photos and blue-grey in sun.
+- **Nose.** No true side view.
+- **Port side of the tail.** The panel lines and hatch outline are measured on starboard and mirrored.
+- **Camera head, aft end.** Modelled closed, as in most photos. One show-day photo shows it open with connectors visible.
+- **Paint.** A light warm grey; it looks beige in overcast photos and blue-grey in sun.
 
-## 4. Conflicts and variations
+## 4. Variations
 
-- **Diameter.** The photo cameras, scaled by the 3.4 m length, make the hull 0.23 to 0.25 m across, not
-  0.274 m. The model keeps the published 0.274 m, so it may be up to about 20 percent too thick for its length.
-  A true side view would settle it. Other measured heights do not depend on this choice.
-- **Mast height.** The board says 750 mm. The antenna tips measure 0.74 m above the hull axis, which is
-  about 0.60 m above the top of the hull. The model follows the photos; 750 mm may be measured from the axis.
-- **Stickers.** On the show days the starboard side carries a red defence-industry roundel, badge and name,
-  and the port side the badge, name and a round emblem. Set-up photos on 7 December show no red roundel.
+- **Stickers.** The model carries the show-day set. Starboard, from aft: red defence-industry roundel, institute badge,
+  name. Port, from the nose: badge, name, round emblem. Set-up photos of 7 December show only the badge and name on each side.
+- An earlier version of this file gave a diameter of 0.23 to 0.25 m and a mast about 0.60 m above the hull from the photos.
+  Both came from a weaker solve that treated the edge of the round nose as a fixed point, and are withdrawn.
 
 ## 5. Known differences from the photos
 
-- The curved hatch outline on the tail cone and some fasteners are left out.
-- The emblem on the port side is reduced to three coloured rings.
+- Joints and hatch ring lines are grooves about 0.5 to 0.9 mm deep without their own colour. `preview.png` outlines every edge in
+  a dark line, so joints, screws and small lettering look heavier there than on the model.
+- The round emblem is redrawn: the gear ring, star, sail and waves are simplified.
+- Lettering uses close standard typefaces, not the originals.
+- Surface waviness, cables and the small marks on the paint are left out.
 
 ## Print notes
 
@@ -96,11 +105,12 @@ long and 7.8 mm thick, with antennas 0.7 mm across. They are in millimetres, one
 
 | Model | Size x, y, z (mm) |
 |---|---|
-| `yk_15c` | 340.0 x 56.0 x 106.5 |
+| `yk_15c` | 340.0 x 72.0 x 125.5 |
 
-- One union body. The lower fin reaches 31 mm below the hull axis, so a stand or supports are needed.
-- Fins (1.2 mm), propeller blades (0.6 mm), duct wall (about 0.6 mm) and propeller struts (1 mm) are fragile.
-- Lettering, screw heads and joint lines stand less than 0.5 mm proud and may not show.
+- One union body. The lower fin reaches 36 mm below the hull axis, so a stand or supports are needed.
+- Fins (0.9 to 1.9 mm), propeller blades (0.2 mm), duct wall (0.3 mm) and propeller struts (0.4 mm) are below what most
+  printers can make; thicken them or print the propulsor separately.
+- Lettering, screw heads and joint lines are about 0.1 mm or less in relief and will not show.
 - The union shifts some vertices slightly to resolve coplanar faces.
 
 ## Sources
