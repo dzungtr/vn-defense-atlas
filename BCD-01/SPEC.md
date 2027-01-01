@@ -29,31 +29,40 @@ No length, span or diameter has been published.
 
 ## 2. Measured from photos
 
-Five cameras were solved together (median error 2 to 14 px on images 1275 to 6272 px wide; the 14 px is on the 6272 px front view).
-Shape is consistent between photos to a few centimetres. **Absolute size is much less certain, about +/-15 %** (section 3).
+Five cameras, the fuselage outline and its joint rings were solved together. Median outline error: about 1 px in the two
+side views (2400 and 1600 px wide) and 4 px in the front view (6272 px wide). The wing-tip leading edge, seen from three
+directions, agrees to about 1 cm. **Absolute size is much less certain, about +/-15 %** (section 3).
 
 | Item | Value |
 |---|---|
-| Length, nose tip to propeller / with probe | 3.04 m / 3.27 m |
-| Wingspan over the endplates | 2.76 m |
-| Fuselage diameter, maximum | about 0.31 to 0.33 m |
-| Wing | cranked leading edge, swept; endplate fins above and below each tip |
-| Dorsal fin | ahead of the wing, tip about 0.39 m above the nose axis |
-| Propeller | 2 blades, about 0.8 m diameter, pusher |
+| Length, nose tip to propeller / with probe | 2.99 m / 3.16 m |
+| Wingspan over the endplates | 2.74 m |
+| Fuselage | circular section, 0.305 m maximum diameter, blunt nose |
+| Nose joint | 0.53 m behind the nose tip, full ring |
+| Upper shell | joints at 1.38 m and 2.22 m, upper half only; side joint just above mid-height |
+| Wing | low, swept, nearly straight leading edge, faired into the lower body at the root |
+| Endplate fins | above and below each tip, both halves swept back from the wing leading edge |
+| Dorsal fin | ahead of the wing on a kite-shaped panel, tip 0.40 m above the nose axis |
+| Propeller | 2 blades, about 0.78 m diameter, pusher |
+| Markings | both sides: blue factory badge, red star, NHÀ MÁY Z131 / UAV - BCD - 01 |
+
+The model shows the show-day exhibit. One set-up photo has no nose probe fitted; the probe is modelled as seen in the later photos.
 
 ## 3. Estimated
 
 - **Scale.** Nothing on the exhibit has a published size. The scale was set from the engine, which looks like a DLE 222 class
-  four-cylinder boxer (about 258 mm across the heads), and checked roughly against a person standing nearby. Individual cues ranged over
-  0.81 to 0.93 m per solver unit; 0.85 was used. The engine identification is itself a visual judgement.
-- Length of the nose probe.
-- Wing and fin thickness, underside of the fuselage and wing, and anything hidden by the stand.
-- Engine details are simplified. Lettering and the factory badge are redrawn with a standard font; they are not original artwork.
+  four-cylinder boxer (about 258 mm across the heads). As modelled the heads measure 0.28 m, which would make the
+  scale slightly large; the propeller comes out at 31 in, slightly under the 32 in usual for that class. The engine identification
+  is a visual judgement.
+- Trailing edge near the tips: known to about 5 cm, because both useful views see it at a shallow angle.
+- Wing and fin thickness, the underside, and anything hidden by the stand.
+- The rear joint at 2.22 m is faint in the photos.
+- Engine details are simplified. The badge was redrawn from photos and the lettering uses a standard font; neither is original artwork.
 
 ## 4. Print notes
 
 - 1:18 gives a model about 18 cm long with a 15 cm span. 1:35 would make the fins and probe too thin to print.
-- The probe is about 0.7 mm across and the fins about 1 mm thick at 1:18. Thicken or replace the probe with wire for FDM.
+- At 1:18 the probe is about 0.8 mm across and the fins about 1 mm thick. Replace the probe with wire for FDM.
 - `paint_*` parts are colour only and are left out of the print files.
 
 ## Sources
