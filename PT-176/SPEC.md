@@ -4,14 +4,17 @@ External-appearance model of the exhibit shown by Factory Z173 (Hong Ha Shipbuil
 made from public sources. Units are metres, Z up. The gun points +X, its left side is +Y, x = y = 0 on the
 barbette axis and z = 0 on the ground.
 
-The turret is an angular, faceted design. It resembles the Russian AK-176 in layout but is not the
-AK-176's rounded dome.
+The turret is an angular, faceted shell. Gun layout, doors and steps resemble the Russian AK-176M, but the shell is not
+the rounded AK-176 dome; no photo of this exhibit shows that older shape.
+
+Configuration modelled: **show days** (10 to 13 December 2026), with the chain rail fitted, the Hong Ha and CNQP
+badges on the front face and the gun raised 12.7°. The roof sensor is shown uncovered, as in source 2.
 
 ## Files
 
 | File | Content |
 |---|---|
-| `pt_176.sculta` | Turret, barrel, deck ring, octagonal display barbette, guard rail, markings |
+| `pt_176.sculta` | Turret, gun, roof sensor, pedestal ring, octagonal display barbette, chain rail, badges |
 | `preview.png` | Quad view |
 | `print/pt_176.stl`, `.3mf` | 1:35, millimetres (see Print notes) |
 | `vfx/pt_176.glb`, `.usdz` | Full scale, metres, with materials |
@@ -31,59 +34,75 @@ AK-176's rounded dome.
 | Effective / maximum range | 10 km / 15.7 km | no |
 | Ready rounds | 152 | no |
 
-No overall dimensions of the turret were published.
+The placard also gives barrel cooling by continuous water flow. No overall dimensions of the turret were published.
 
 ## 2. Measured from photos
 
-Four VDE 2026 photos (sources 1 to 4) were solved together for camera position, focal length, image shift
-and 15 shared shape parameters. Median reprojection error was 2.3 to 3.4 px on images 1600 px wide; the worst
-point was 18 px. Positions are about ±0.1 m on the turret and barbette, worse for small fittings.
+Seven photos from six viewpoints (sources 1 to 4) were solved together for camera position, focal length, image
+shift and the turret corners. Left and right corners share one set of values, so the shell is symmetric by
+construction. Median reprojection error was 1.0 to 3.2 px on images 1460 to 2560 px wide; the worst point was 12 px.
+Shell corners are good to about ±0.03 m relative to each other.
 
 | Item | Value (m) |
 |---|---|
-| Barbette: regular octagon, across flats x height | 4.54 x 2.93 |
-| Barbette turned from the gun axis | 42.9° |
-| Turret shell, length x width | 3.19 x 2.90 |
-| Turret roof above ground / above barbette top | 5.57 / 2.64 |
-| Slot between the two cheeks | 0.86 wide |
-| Barbette door | 0.64 x 1.65, sill 0.29 |
-| Barrel elevation as displayed | 12.3° |
-| Muzzle (from barbette axis x, above ground) | 4.30, 5.64 |
-| Trunnion (estimated from the barrel line) | x 0.35, z 4.72 |
-| Rungs | 8, spacing 0.357 |
+| Barbette: regular octagon, across flats x height | 4.58 x 2.95, one face square to the gun |
+| Turret shell, length x width | 3.37 x 2.90 |
+| Turret roof above ground / above barbette top | 5.67 / 2.72 |
+| Roof front edge, shoulder, cheek front (x, z) | 0.32, 5.67; 1.36, 4.83; 1.61, 4.63 |
+| Roof slope in front | 39° |
+| Gun slot width / sill height above ground | 0.54 / 4.00 |
+| Right-hand sensor platform | z 5.32, 0.35 below the roof |
+| Trunnion (x, z) | -0.10, 4.72 |
+| Trunnion to muzzle / to end of the round sleeve | 4.59 / 2.96 |
+| Octagonal barrel jacket, width x height | 0.27 x 0.21 |
+| Round sleeve diameter, front / rear part | 0.30 / 0.27 |
+| Barbette doors | 0.64 x 1.69, sill 0.28 |
+| Ladder rungs | 8, spacing 0.363 |
+
+The gun elevation was fitted per photo: 10.8° to 13.1° on show days, 0.1° in the front view of source 1, and
+-1.8° in source 4 (set-up day). The model uses 12.7°.
 
 ### Scale
 
-- The scale comes from one assumption: the peak of the turret's side face is 2.40 ± 0.08 m above the barbette
-  top. This was chosen so the roof matches the AK-176 mount height (2.62 m above its deck ring, sources 7 and 8).
-  It is a prior from a related mount, not a PT-176 figure. Treat all sizes as uncertain by about 5 %.
-- Checks that do not use that prior: the barbette door comes out 1.65 m tall, a crew member standing on the
-  barbette in source 4 is about 1.71 m, and the muzzle is 4.30 m from the axis (AK-176 barrel sweep: 4.4 m).
-- Because the scale was tied to the AK-176, the turret matching AK-176 figures is not independent evidence.
+Shape comes from the photos, but photos alone give no scale. The shell width was set to 2.90 m. Four independent checks:
+
+| Check | Model scale gives | Expected | Ratio |
+|---|---|---|---|
+| Steel container behind the gun, two photos | 2.49 and 2.59 m tall | 2.59 m (standard container) | 0.96 to 1.00 |
+| Crew member standing on the barbette, slightly bent | 1.73 m | about 1.70 m | 1.02 |
+| Muzzle reach from the turret axis, gun level | 4.49 m | 4.4 m (AK-176 sweep) | 1.02 |
+| Dark bore in the front photo | 86 mm | 76.2 mm | 1.13 |
+
+The bore check is the weakest (54 px wide, and the edge of the bore is chamfered). Treat all sizes as uncertain by
+about 4 %, and possibly too large rather than too small.
 
 ### Checks
 
-- The model was rendered through the solved cameras of sources 1 to 3 and compared by eye. Barbette edges,
-  turret outline, doors and barrel land within a few pixels. The overlays are not in the repository.
-- The asserts at the end of `pt_176.sculta` hold the barbette height, turret top and turret width.
+- The model was rendered through all seven solved cameras and compared by eye. Shell edges, doors, steps, boxes,
+  flange, barrel and badges land within a few pixels. The overlays are not in the repository.
+- The roof sensor fits four of the photos less well (up to 15 px) because it was turned differently in each.
+- The asserts at the end of `pt_176.sculta` hold barbette height and the shell length and width.
 
 ## 3. Estimated or weak
 
-- **Rear face of the turret and rear of the barbette**: not visible in any photo used. Left plain.
-- Roof details behind the cheek tops, and the two small wedges at the rear corners.
-- The inside of the gun slot is a dark panel, a drum and an arc.
-- The electro-optic dome on the right roof, and the small sensor on the barbette rim, are simplified.
-- Logos are simple discs with redrawn shapes and a standard font, not copied artwork.
-- Colours are judged by eye from overcast outdoor photos.
+- **Rear of the turret**: the two rear-quarter doors are seen edge-on or from the left only. The back face and
+  the rear of the barbette appear in no photo and are left plain. The right rear door mirrors the left one.
+- **Roof behind the gun slot**: not visible. The slot is closed 0.72 m behind the axis by assumption.
+- The gun shield in the slot is a plain dark drum with seals and a rack strip. Machinery seen past it is left out.
+- The roof sensor is a dome and a drum on a pillar. Its flat end is not visible in any photo and is left blank.
+- Flange ribs, bolts and pedestal fins have the right spacing but not checked counts.
+- Badges are redrawn, simplified shapes with a standard font, not copied artwork.
+- Colours are judged by eye from overcast and sunny outdoor photos.
 
 ## 4. Conflicts and notes
 
-- Published barrel length is 4.5 m. The model's barrel is 4.06 m from the assumed trunnion to the muzzle,
-  the rest being inside the turret.
-- The guard rail with two chains is present in sources 2, 3 and 10 and absent in sources 1 and 4, which
-  were taken before the show opened or with it removed. The model includes it (`rail_posts`, `rail_chains`).
-- The barrel elevation differs between photos (horizontal in source 4). The model uses the pose of sources 1 to 3.
-- The barbette is a display stand that stands in for the ship's deck mounting; it is modelled as exhibited.
+- The published barrel length is 4.5 m. The model has 4.59 m from trunnion to muzzle, so the barrel's rear end
+  would sit close to the trunnion, or the model is a few per cent too large.
+- The chain rail and white Hong Ha badge are absent in sources 1 (side view) and 4, taken before the show opened.
+- The sensor was covered by a tarpaulin in some show-day photos (source 1 front view, source 3).
+- An electro-optical head seen over the barbette rim in source 1 belongs to the display behind it and is not modelled.
+- The barbette is a display stand that stands in for the ship's deck; it is modelled as exhibited. Fire
+  extinguishers, placard and barrier are left out.
 
 ## Print notes
 
@@ -91,12 +110,12 @@ Files in `print/` are 1:35, in millimetres, one colour, with z = 0 at the ground
 
 | Model | Size x, y, z (mm) | STL triangles |
 |---|---|---|
-| `pt_176` | 190.6 x 134.4 x 173.7 | 30,296 |
+| `pt_176` | 191.8 x 134.8 x 172.0 | 165,314 |
 
-- One union body, checked with `sculta inspect`: WT=ok, NM=0.
-- The chains (0.7 mm at 1:35), rail posts (1.3 mm), grab handles and rungs (under 1 mm) are too thin to print
-  reliably. Delete `rail_posts` and `rail_chains` or replace them with wire.
-- Logos are raised by less than 0.2 mm at 1:35 and will not show unpainted.
+- One file, checked with `sculta inspect`: WT=ok, NM=0. The chain links are separate loose bodies.
+- The chains (0.3 mm wire at 1:35), rail posts (1.2 mm), steps, rungs and coolant rods (under 1 mm) are too thin to
+  print reliably. Delete the `rail_chain_*` parts and replace rods and posts with wire.
+- Badges are raised by less than 0.3 mm at 1:35 and need paint or decals.
 
 ## Sources
 
@@ -108,7 +127,7 @@ Accessed 2027-01-02.
 4. https://tuoitre.vn/xem-tau-ngam-cho-dac-cong-nuoc-phao-ban-5000-phat-phut-xuong-cam-tu-make-in-vietnam-100261206121353453.htm (photos)
 5. https://www.navalnews.com/naval-news/2026/12/vietnam-asw-corvette-naval-weapons-videx-2026/ (placard figures, photo)
 6. https://www.vietnam.vn/viet-nam-lam-chu-cong-nghe-phao-tau-hai-quan-voi-pt-176-co-76-2-mm-va-pt-306-6-nong-co-30-mm
-7. http://militaryrussia.ru/blog/topic-89.html (AK-176 dimensions, used only as the scale prior)
-8. https://ot-a-do-ya.org/Enc/RI-SSSR-RF/WeaponShip/AY/AK176.aspx (AK-176 height)
+7. http://militaryrussia.ru/blog/topic-89.html (AK-176 dimensions, scale check only)
+8. https://ot-a-do-ya.org/Enc/RI-SSSR-RF/WeaponShip/AY/AK176.aspx (AK-176 height, scale check only)
 9. https://thanhnien.vn/nhung-vu-khi-made-in-viet-nam-lan-dau-cong-bo-tai-trien-lam-quoc-phong-2026-185261213101411594.htm
 10. https://www.vietnam.vn/viet-nam-gioi-thieu-phao-tau-pt-176-pt-306-va-pb-306-do-nha-may-z173-che-tao-tai-trien-lam-2026 (photos)
