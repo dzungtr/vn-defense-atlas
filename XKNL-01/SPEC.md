@@ -2,7 +2,7 @@
 
 Attack and patrol/reconnaissance boat, designed 2025 by the Military Ship Design Institute, shown at VDE 2026.
 External appearance only. Units are metres, Z up, bow = +X, port = +Y, x = 0 at mid-length.
-z = 0 at the bottom of the keel at the transom.
+z = 0 at the lowest point of the keel.
 
 ## Files
 
@@ -24,40 +24,46 @@ z = 0 at the bottom of the keel at the transom.
 | Max speed / range / endurance | 40 kn or more / 120 nmi or more / 8 h or more | no |
 | Control | satellite and radio | yes, as the dish and antennas seen |
 
-Height 0.9 m is taken as keel to the top of the aft casing, not to the mast.
+Height 0.9 m is read as the hull depth at mid-length, keel to casing top, not to the mast. The photos measure about 0.91 m
+there (assert tolerance 0.04). At the casing's highest point, x = -0.84, the depth is 0.945 m.
 
 ## 2. Measured from photos
 
-Camera solve: 4 views (two Dan Tri, one vietnam.vn, one Tuoi Tre), 19 points, 11 of 12 starts agree,
-median error 1.1 to 2.6 px. Largest residuals: 12 px on the bow rail and one side bow fitting.
-Overlays of the model through those cameras were checked for rail, chine, deck edge, mast and radome.
-The transom was checked by eye against two near-straight-on Thanh Nien photos.
-About 11 photos that show the name board or the SIMRAD mast (only this boat has it) were used.
+Joint solve of camera positions, lens distortion, points and mirrored hull lines (rail, chine, keel, deck edge and two strakes)
+over 7 views (Dan Tri, vietnam.vn, Tuoi Tre, Thanh Nien, VnExpress). Median error 0.9 to 2.1 per 1000 px of image width. Largest single misses are about 10 per 1000.
+The model was overlaid on the distortion-corrected photos and checked for outline and inner edges.
+
+**Beam check.** Length fixes the scale. With the beam left free the photos give 1.445 m against the published 1.50 m.
+Imposing the published beam leaves the fit unchanged, so the two are compatible, and the model uses the published one.
 
 | Item | Value (m) |
 |---|---|
-| Rail (rubbing strake) height at the stern | 0.57 |
-| Casing top, mid-boat | about 0.88 |
-| Radome centre / diameter | x -1.1, z 1.43-1.61 / 0.49 |
-| Crossbar height, whip tips | z 1.79, z 2.82 |
-| Satellite terminal pedestal | x -2.58 to -1.93, top z 1.0 |
+| Casing top: stern / highest (x -0.84) | 0.72 / 0.945 |
+| Radome centre / diameter | x -0.71, z 1.48-1.63 / 0.51 (close to a SIMRAD HALO 20) |
+| Crossbar, whip tips | z 1.77, z 2.79 |
+| Satellite pedestal | x -2.56 to -2.06, top z 0.98 |
 
-The measured keel-to-deck heights came within a few centimetres of the published 0.9 m, which was not
-used in the camera solve. The final casing heights were then set so that the hull is 0.9 m.
+Hull form: flared topside, one sharp chine, then two spray strakes on the V belly that fade out forward of mid-length.
 
 ## 3. Estimated
 
-- Underwater hull form (keel line and chines): the trailer hides much of it; nothing was measured below the lower chine amidships.
-- Deck hatches, junction boxes, cable runs, underside of the dish, inside of the jet recess.
-- Badges are simplified shapes. Lettering is a drawn block font. The "SIMRAD" mark is approximate.
+- Keel line aft of about x = -1.7, hidden by the trailer and the jet recess.
+- Underside of the dish, inside of the jet recess, hatch thickness, small bolts.
+- Port-side badge positions rest on fewer photos than starboard.
 
 ## 4. Known differences
 
-- In the head-on view the model bow keel sits up to about 4 % of image width above the photo.
-- The sat-dish pedestal has one louvre; the photos show two side by side.
-- The water-jet cover lacks its ribbed surface.
-- The round emblem is present in some days' photos and absent in others; the model has it.
+- The jet cover, steering frame and nozzle follow one stern photo and are simplified.
+- The maker's plate mark is a simplified drawing.
 - The trailer, stands and survey tripods are not modelled.
+
+## Markings
+
+Real font outlines fitted to letter boxes measured on the flattened side walls, laid on the wall as thin plates.
+The badges changed during the show. The model uses the last state photographed (VnExpress), both sides alike,
+stern to bow: HONGHA SHIPBUILDING plate, name, Military Ship Design Institute triangle, plain red disc
+"TỔNG CỤC CNQP". Earlier photos show only the triangle (Tuoi Tre), then the plate
+and triangle (Dan Tri), then a yellow-ringed round emblem (vietnam.vn).
 
 ## Print notes
 
