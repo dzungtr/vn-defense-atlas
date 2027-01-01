@@ -2,8 +2,8 @@
 
 External-appearance model made from public photos. Units are metres, Z up.
 Frame: x = 0 at the front axle, front = -X, vehicle left = -Y, ground z = 0.
-State shown: as exhibited at VDE 2026: gun forward at about 22 deg elevation, spades down,
-ammunition bays open, side platforms folded out.
+State shown: VDE 2026 show days (10-13 December 2026), muzzle uncovered, gun forward at 22.4 deg and about
+2.7 deg off the centre line, spades down, platforms out, ammunition bays open. The vehicle itself was shown.
 
 ## Files
 
@@ -27,61 +27,77 @@ ammunition bays open, side platforms folded out.
 | Crew, road speed | 6, 70 km/h | no |
 | Length x width x height | 12.7 x 2.6 x 3.95 m (Vietnamese Wikipedia) | no |
 
-The exhibition board shows a dimension table, but it is not legible in any photo found. No manufacturer
-dimension is used as a size check.
+The exhibition board is readable only in part. Its dimension row is consistent with 12,700 x 2,600 x 3,950 mm, but the
+digits cannot be confirmed, so no published overall size is asserted. The load bed measured here is 2.57 m wide, in
+line with the 2.6 m figure, which was not used in the camera solution.
 
 ## 2. Measured from photos
 
-One joint camera solution over 4 photos: one near-broadside (academy ceremony, late 2026) and three from VDE 2026
-(front quarter, rear quarter, side close-up). Right-side photos are mirrored so that shared features join the
-solution. Median reprojection error: 0.9, 0.5, 0.0 (few shared points) and 1.1 px on 1400-2000 px images.
+One joint camera solution over six photos: five from VDE 2026 (left front, right front, right side close-up, left rear,
+right rear) and one broadside from the academy ceremony in late 2026. Left and right features are tied by symmetry.
+Median reprojection error is 1.3-3.0 px on 1390-2048 px images.
 
-With the wheel positions left free, the solution put the axles at 0 / 2.13 / 6.20 / 7.69 m: the factory spacing
-within a 2.5 % change of scale. The KamAZ-6560 spacing is therefore used.
+With only the first and last axle fixed, the two middle axles came out at 2.13 and 6.07 m against the factory 2.06 and 6.06 m.
+
+The bore line was fitted to the barrel edges in three show photos (mean error 0.6-1.1 px per 1000 px of image width).
 
 | Item | Value (m) |
 |---|---|
-| Length overall with spades down | 12.35 |
-| Front bumper to rear platform | about 12.0 |
-| Cab half-width / cab roof height | 1.22 / 3.09 |
-| Muzzle position | x 2.46, z 5.12 |
-| Width over spade pads | 4.28 |
-| Tyre outside diameter (16.00-20) | 1.32 |
+| Length as shown, bumper to rear guard loop | 12.3 |
+| Bumper to rear platform | 11.9 |
+| Cab width over roof edge / bumper width | 2.25 / 2.47 |
+| Cab roof height | 3.17 |
+| Ammunition box | x 3.20-5.08, top z 2.37 |
+| Load bed width | 2.57 |
+| Muzzle position | x 2.72, z 4.84 |
+| Muzzle brake length x diameter | about 0.43 x 0.25 |
+| Spade foot pads | x 9.9, y +/-1.46 |
+| Rear platform | x 9.14-10.52, 2.08 wide, top z 0.50 |
+| Tyre outside diameter (16.00R20) | 1.26 |
 
-Treat these as +/-5 %.
+Cab, boxes, bed and platforms: about +/-3 cm. Gun cradle and loader: about +/-10 cm. Spades: about +/-5 cm.
 
 ## 3. Estimated or simplified
 
-- Underside, axles, drive line and tanks.
-- Roofs and the tops of the lockers: never seen from above.
-- Gun cradle, breech, loading arm, sights, handwheels and hoses: shape and position approximate.
-- Rear platform and spade feet: widths are weakly constrained (about +/-0.2 m).
-- Right side behind x = 5.2 m is assumed to match the left.
-- Antenna heights and the roof machine gun.
+- Roofs, roof hatches and the tops of the lockers: never seen from above.
+- Underside, axles, drive line and the deck between the lockers.
+- Loader: the rail, guard loop, tray and front boxes are placed from photos; their linkages, hoses and small
+  fittings are simplified and partly invented in routing.
+- Gun mount, equilibrators and turntable: mostly hidden; shape estimated.
+- Left front of the cab and left side platform mirror the better-seen side.
+- Only the whip antenna on the right of the bed is modelled. A second one seen behind the cab roof could not be placed.
 
 ## 4. Conflicts and variants
 
 - **Chassis:** VnExpress names the KamAZ-6560; Vietnamese Wikipedia gives KamAZ-6350 or 6530.
-- **Length:** 12.7 m (Wikipedia) against about 12.0-12.35 m measured here with the spades down.
+- **Length:** 12.7 m (Wikipedia, probably the board too) against 12.3 m measured here with the gun raised. The travel
+  length with the gun lowered was not measured.
 - **Older PTH130-K255B:** a different, earlier vehicle (23.3 t). Its figures are not used.
 - **Ceremony vs VDE:** the academy ceremony photo shows the same vehicle with anniversary decals. The model uses
   the VDE 2026 markings.
 
+- **Different days:** one VDE photo shows a muzzle cover, a radome on the cab, no front emblem and black "MTA" lettering on
+  the left locker. The ceremony photo has an anniversary roundel there. The model follows the show photos with the red
+  shield on both lockers and the academy emblem on the front and left rear locker.
+- **Gun elevation** differs between photos; the model uses the angle common to three show photos.
+
 ## 5. Known differences from the photos
 
-- The academy and army emblems are simplified to rings and plain shapes.
-- Lettering uses Arial Bold, not the stencil font.
-- Shell cradles are plain tubes; tyre sidewall lettering is omitted.
-- The front cab corners and wheel arches are faceted approximations.
+- The academy and army emblems are redrawn and simplified.
+- "PTH - 130" is a bold serif with cut stencil bridges, close to the painted font but not identical. The red plates use
+  Arial Narrow Bold Italic instead of the angular stencil font.
+- Expanded-metal gratings are coarser than the real ones (9 cm against about 3 cm) to keep the files usable.
+- Tyre tread is a generic directional pattern; sidewall lettering is omitted.
+- The bumper recesses are flatter than in the photos.
 
 ## Print notes
 
-Files in `print/` are 1:35, in millimetres, one colour, with z = 0 at the ground. They are **not print-ready**.
+Files in `print/` are 1:35, in millimetres, one colour, with z = 0 at the ground.
 
-- Size 353 x 122 x 150 mm. It needs a large bed or a cut.
-- The STL is one watertight union.
-- Walls down to about 0.5 mm: antennas, grating slats, hoses, rivets, mirror arms and the frame behind the gun
-  will be fragile or will not print.
+- Size 351 x 113 x 141 mm. It needs a large bed or a cut.
+- STL and 3MF are one watertight union with no non-manifold edges. Paint and lettering layers are left out.
+- Antenna, grating slats, hoses, handwheels and mirror arms are 0.3-0.8 mm thick and will be fragile or will not print.
+- The barrel, guard loop and platforms need supports.
 
 ## Sources
 
