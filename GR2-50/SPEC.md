@@ -20,10 +20,10 @@ Exterior appearance only. The display stand is not modelled.
 
 | Item | Value | Source |
 |---|---|---|
-| Maximum take-off weight | 50 kg | 1, 2 |
-| Warhead mass | 10 kg (not modelled) | 1, 2 |
-| Endurance | over 60 min | 1, 2 |
-| Cruise speed | 160 km/h | 1, 2 |
+| Maximum take-off weight | 50 kg | 3 |
+| Warhead mass | 10 kg (not modelled) | 1 |
+| Endurance | over 60 min | 3 |
+| Cruise speed | 160 km/h, over 200 km/h in the attack | 1, 2 |
 
 No dimensions have been published.
 

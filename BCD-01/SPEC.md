@@ -19,11 +19,11 @@ Exterior appearance only. The display stand is not modelled.
 
 | Item | Value | Source |
 |---|---|---|
-| Maximum take-off weight | 180 kg | 1, 2, 3 |
-| Warhead mass | 50 kg (not modelled) | 1, 2 |
-| Endurance | over 90 min | 1, 2 |
-| Cruise speed | 160 km/h | 1, 2 |
-| Ceiling | over 3,000 m in most reports; one gives 2,000 m | 1, 2, 3 |
+| Maximum take-off weight | 180 kg | 3, 4 |
+| Warhead mass | 50 kg; source 1 says over 50 kg (not modelled) | 1, 3, 4 |
+| Endurance | over 90 min | 3, 4 |
+| Cruise speed | up to 160 km/h | 1 |
+| Ceiling | over 3,000 m (source 1) or about 2,000 m (sources 3 and 4) | 1, 3, 4 |
 
 No length, span or diameter has been published.
 

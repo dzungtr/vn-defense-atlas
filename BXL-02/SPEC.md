@@ -20,15 +20,15 @@ Exterior appearance only. The camera under the dome is a plain lens shape behind
 
 | Item | Value | Source |
 |---|---|---|
-| Weight | 8 kg | 1, 2 |
-| Warhead mass | 3 kg (not modelled) | 1, 2 |
-| Range | 10 km | 1, 2 |
-| Maximum speed | 280 km/h | 1, 2 |
-| Ceiling | 500 m | 1, 2 |
-| Propulsion | electric motor | 1, 2 |
+| Role | against tanks and other armoured vehicles, fixed or moving | 1, 2 |
+| Warhead mass | 3 kg (not modelled) | 1 |
+| Armour penetration | over 500 mm | 1 |
+| Target speed | under 60 km/h | 1 |
 
-No dimensions have been published. **The exhibit is large for a published weight of 8 kg**: it measures about 2.2 m long and 0.19 m
-across. The articles do not explain this. The figure may refer to something else, or the exhibit may not be to scale.
+No weight, range, speed, ceiling or dimensions have been found for the BXL-02.
+
+Source 1 also shows an unnamed short-range one-way attack aircraft (8 kg, 10 km, 280 km/h, 500 m ceiling, electric motor). Source 4 gives it
+a length of 1,000 mm, a span of 800 mm and vertical take-off. It is a different product, and its figures do not apply here.
 
 ## 2. Measured from photos
 
@@ -79,5 +79,6 @@ The exhibit looks the same in the set-up photo and in the show-day photos. The m
 1. https://vnexpress.net/uav-cam-tu-cap-chien-dich-do-viet-nam-san-xuat-5154818.html
 2. https://kenh14.vn/can-canh-dan-khi-tai-made-in-vietnam-tai-trien-lam-quoc-phong-2026-215261213221429817.chn
 3. https://hanoimoi.vn/can-canh-dan-uav-make-in-vietnam-tai-trien-lam-quoc-phong-quoc-te-2026-2581769613.htm
+4. https://tapchihangkhong.vn/uav-cam-tu-co-gi-dac-biet-tai-trien-lam-quoc-phong-quoc-te-viet-nam-d15946.html
 
 Photos measured came from VnExpress, Kenh14 and Hanoimoi. They are not stored in this repository.
