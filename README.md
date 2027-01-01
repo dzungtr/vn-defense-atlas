@@ -13,7 +13,7 @@ English | [Tiếng Việt](README.vi.md)
 | [VSS-01](VSS-01/) | Tia Chớp missile, carried by the VSSL-01 |
 | [XTC-03](XTC-03/) | 8x8 amphibious armoured personnel carrier |
 | [VTUAV-MALE](VTUAV-MALE/) | Medium-altitude long-endurance UAV |
-| [VTUAV-MALE-CONCEPT](VTUAV-MALE-CONCEPT/) | Speculative VTUAV-MALE with a belly SAR radar (not a real product) |
+| [VTUAV-MALE-CONCEPT](VTUAV-MALE-CONCEPT/) | Speculative unarmed surveillance VTUAV-MALE with a belly SAR radar (not a real product) |
 
 ## Using the models
 

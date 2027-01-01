@@ -18,7 +18,7 @@ Units are metres, Z up. Nose = +X, aircraft left = +Y, ground z = 0, x = 0 at th
 
 | Item | Source |
 |---|---|
-| Airframe, gear, sensor turret and stores: same geometry as `../VTUAV-MALE/` | see its `SPEC.md` |
+| Airframe, gear and sensor turret: same geometry as `../VTUAV-MALE/` | see its `SPEC.md` |
 | Payload options include EO/IR, radar, electronic reconnaissance, relay and weapons, 400 kg in total | 1, 2 |
 
 ## 2. What was added (all invented)
@@ -31,6 +31,8 @@ Units are metres, Z up. Nose = +X, aircraft left = +Y, ground z = 0, x = 0 at th
 | Cooling scoop behind the radome, outlet louvres on both sides | x -3.05 to -3.42; x -2.62 to -2.85 |
 | Two blade aerials for ship-identification (AIS) reception | x -1.30 to -1.42 |
 | Warning text "NGUY HIỂM BỨC XẠ RADAR" (danger, radar radiation) | both sides |
+
+**Removed:** the missiles, launch tubes and underwing pylons. This is an unarmed surveillance aircraft.
 
 ## 3. Design reasoning
 
@@ -45,7 +47,7 @@ Files in `print/` are 1:35, in millimetres, one colour, with z = 0 at the ground
 
 | Model | Size x, y, z (mm) | STL triangles |
 |---|---|---|
-| `vtuav_male_sar` | 259.4 x 514.3 x 87.8 | 78,194 |
+| `vtuav_male_sar` | 259.4 x 514.3 x 87.8 | 70,066 |
 
 - One union body, checked with `sculta inspect`: WT=ok, NM=0. Two tiny loose pieces remain.
 - The other print notes in `../VTUAV-MALE/SPEC.md` apply here too.

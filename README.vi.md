@@ -13,7 +13,7 @@ Mô hình 3D các sản phẩm công nghiệp quốc phòng Việt Nam, dùng ch
 | [VSS-01](VSS-01/) | Tên lửa Tia Chớp, do VSSL-01 mang phóng |
 | [XTC-03](XTC-03/) | Xe thiết giáp chở quân bánh lốp 8x8 bơi được |
 | [VTUAV-MALE](VTUAV-MALE/) | Máy bay không người lái tầm trung, bay dài |
-| [VTUAV-MALE-CONCEPT](VTUAV-MALE-CONCEPT/) | Ý tưởng VTUAV-MALE gắn ra-đa SAR dưới bụng (không phải sản phẩm thật) |
+| [VTUAV-MALE-CONCEPT](VTUAV-MALE-CONCEPT/) | Ý tưởng VTUAV-MALE trinh sát không vũ trang, gắn ra-đa SAR dưới bụng (không phải sản phẩm thật) |
 
 ## Sử dụng mô hình
 
