@@ -2,7 +2,7 @@
 
 Fibre-optic controlled attack boat, designed 2026, shown at VDE 2026.
 External appearance only. Units are metres, Z up, bow = +X, port = +Y, x = 0 at mid-length.
-z = 0 at the bottom of the keel at the transom; the keel dips to z = -0.18 amidships.
+z = 0 at the lowest point of the keel.
 
 ## Files
 
@@ -36,31 +36,41 @@ z = 0 at the bottom of the keel at the transom; the keel dips to z = -0.18 amids
 
 ## 2. Measured from photos
 
-Camera solve: 3 views (Thanh Nien, Dan Tri, Tuoi Tre), 14 points, 12 of 16 starts agree,
-median error 0.5 to 2.2 px. One minority solution had a higher cost. The front bow fitting was dropped
-from the wide-angle view (57 px residual). Overlays through all three cameras were checked for outline,
-rail, name board, louvres, camera box and antennas. The stern layout follows a Thanh Nien transom photo
-printed with this boat's specification caption. About 11 photos were used.
+Joint solve of camera positions, lens distortion, points and mirrored hull lines (rail, chine, keel, deck edge)
+over 7 views (Tuoi Tre, VnExpress, Tien Phong, Dan Tri, Thanh Nien). Median error 0.5 to 1.2 per 1000 px of image width. Largest single misses are about 10 per 1000.
+The model was overlaid on the distortion-corrected photos and checked for outline and inner edges.
+
+**Beam check.** Length fixes the scale. With the beam left free the photos give 1.41 m against the published 1.35 m.
+Imposing the published beam leaves the fit unchanged, so the two are compatible, and the model uses the published one.
 
 | Item | Value (m) |
 |---|---|
-| Rail height | 0.445 stern, 0.49 bow |
-| Casing top | about 0.72 |
-| Camera head top | about 1.03 |
-| Whip tips | 1.13 |
+| Lowest keel point to casing top | 0.86 (published 0.85, assert tolerance 0.03) |
+| Camera head top | about 1.20 |
+| Whip tips | 1.26 |
+
+The belly is deepest forward, at about x = 0.8, and rises sharply aft of that to a shallow stern. This shows in the
+outline from both sides. There is one sharp chine and no strakes.
 
 ## 3. Estimated
 
-- Keel depth amidships: set so the hull is 0.85 m deep, read as keel to casing top. The side views agree
-  that the belly hangs well below the transom keel, but its line is not measured precisely.
-- Lower chines, deck hatches, stern corner blocks, jet details.
-- Badges are simplified; lettering is a drawn block font.
+- Keel line aft of about x = -1.7, near the jet recess.
+- Jet recess interior, deck-plate thickness, small fasteners.
 
 ## 4. Known differences
 
-- The name board differs by side, as photographed: maker logo and round emblem to starboard only.
-  The port view available (7 December) shows neither.
+- The measured beam is 4 % above the published one; the published value is used.
+- The bow rail tip is about 3 cm wider than in some views.
+- Jet unit and maker's plate are simplified.
 - The trailer and survey tripod are not modelled.
+
+## Markings
+
+Real font outlines fitted to letter boxes measured on the flattened side walls, laid on the wall as thin plates.
+The badges changed during the show. The model uses the last state photographed (VnExpress), both sides alike,
+stern to bow: HONGHA SHIPBUILDING plate, name, Military Ship Design Institute triangle, plain red disc
+"TỔNG CỤC CNQP". Earlier photos show only the triangle on the port side (7 December),
+or a yellow-ringed round emblem in place of the red disc.
 
 ## Print notes
 
