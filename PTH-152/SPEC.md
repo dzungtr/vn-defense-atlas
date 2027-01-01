@@ -2,7 +2,7 @@
 
 External-appearance model made from public photos. Units are metres, Z up.
 Frame: x = 0 at the front axle, front = -X, vehicle left = -Y, ground z = 0.
-State shown: as exhibited at VDE 2026 (10-13 Dec 2026): gun forward at about 21 deg elevation, stabilisers down.
+State shown: as exhibited at VDE 2026 (10-13 Dec 2026), plate QS-25-08: gun forward at 21.5 deg elevation, stabilisers down.
 
 ## Files
 
@@ -29,57 +29,67 @@ No overall length, width or height has been published, so the model has no size 
 
 ## 2. Measured from photos
 
-One joint camera solution over 4 photos (two taken broadside, two oblique), with the wheel axles pinned to the
-factory spacing above. Median reprojection error: 0.6 and 1.0 px on the two main views (2000 and 1920 px wide),
-2.3 and 3.2 px on the two left-side views.
+Cameras were solved for 7 photos taken at VDE 2026 (right broadside, right front x2, front, left front x3), with the
+wheel axles held at the factory spacing. Median point error is 1.2-2.9 px on images 720-2048 px wide. With the axles
+left free, the solution puts them at 0 / 2.10 / 6.11 / 7.53 m, within about 0.05 m of the factory sheet; this supports
+the KamAZ-6560 chassis.
 
 | Item | Value (m) |
 |---|---|
-| Length, front bumper to rear beam | about 10.5 |
-| Length / width with stabilisers down | 12.75 / 3.84 |
-| Cab roof / turret roof | 3.38 / 3.9 |
-| Muzzle brake top | 5.5 at 21 deg elevation |
-| Tyre outside diameter | 1.27 |
-| Turret side wall, length | about 3.5 |
+| Front bumper to rear stabiliser beam | about 10.55 |
+| Cab: roof height / width at the doors | 3.38 / 2.42 |
+| Bumper width | 2.49 |
+| Turret: length / width / roof height | 4.20 / 2.46 / 3.96 |
+| Gun trunnion | x 7.5, z 3.08 |
+| Trunnion to muzzle | 5.48 |
+| Gun elevation as shown | 21-26 deg, different in each photo; 21.5 deg used (right broadside view) |
+| Turret traverse as shown | about 1 deg |
+| Tyre outside diameter | 1.26 |
+| Front stabiliser feet, from the centreline | 2.1-2.4 |
 
-Treat these as +/-5 %: the photos do not fix length independently of the assumed chassis. A free solution
-put the axles at about 0 / 2.04 / 5.90 / 7.19 m with a weaker fit to the ground plane.
+Expect about +/-0.05 m on the cab and turret faces, +/-0.1 m on the gun and +/-0.15 m on stabilisers and roof fittings.
+`assert` lines in the model hold the cab, bumper and turret sizes.
 
-Camouflage, doors, windows, logos and lettering were traced on the cab, turret and module side faces.
+Camouflage on the cab, nose, equipment module and right side of the turret was traced from 2026 photos rectified onto
+each face. Badges and lettering were checked side by side: roundels on the nose, both module sides and the turret rear;
+"viettel" on both turret sides and on the grille; red plate QS-25-08 on the front bumper.
 
 ## 3. Estimated or simplified
 
-- Half-widths (cab 1.23 m, turret 1.25 m): weakly constrained by the camera solution.
-- Stabiliser foot positions, about +/-0.3 m.
-- Underside, axles, frame rails and the inside of the gun port.
-- Camouflage on roofs, front facets and rear faces: invented. Left-side camouflage is coarser than the right.
-- Turret rear: chamfers, canvas curtain and grab rails are simplified from a 2025 photo.
-- Remote weapon station and smoke dischargers: simplified.
+- **From 2025 photos only** (A80 exhibition, same vehicle): left and rear turret camouflage, the rear face with its
+  canvas curtain, grab rails and roundel. No 2026 photo shows these faces.
+- **Invented:** camouflage on the roofs. No photo shows the roofs from above.
+- Left stabilisers: mirrored from the right.
+- Underside, axles, frame rails, and everything behind the gun port.
+- Remote weapon station, smoke dischargers and hoses: right places and sizes, simplified shapes.
+- Rear number plate: not seen, left off.
 
 ## 4. Conflicts and variants
 
 - **Weight:** sources give "over 30 t", 34 t and 38 t.
-- **Chassis:** the press names the KamAZ-6560. The wheel positions in the photos agree with the factory spacing only
-  within the scale uncertainty above.
-- **2025 vs 2026:** in 2025 (A80 exhibition) the same vehicle carried a faceted shroud over the gun cradle, and
-  awnings and a cylinder at the turret rear. The VDE 2026 side views show none of these, so they are left off.
+- **2025 vs 2026:** in 2025 the vehicle carried a faceted shroud over the gun cradle, and awnings and a radome at the
+  turret rear. The VDE 2026 views show none of these, so they are left off. A cylinder seen behind the turret in one
+  2026 photo is taken to belong to another vehicle.
+- **Stabilisers:** extended further in the two front-right photos than in the right broadside. The longer state is used.
+- **Gun:** the photos disagree by 0.17 m on where the barrel step and collar sit.
 
 ## 5. Known differences from the photos
 
-- Cab front corners, bumper, headlights and windscreen surrounds are simplified.
-- The gun collar, recoil cylinders and muzzle brake are simplified.
-- Rivet heads, hinges and hoses are approximate in number and position.
-- Lettering uses Arial Bold, not the real logo font.
+- The turret roof is flat; photos suggest its front edge rises about 0.08 m towards the centre.
+- Panel lines and bolts follow the photos on the visible faces, but bolts are six-sided and a few are out of place.
+- The tyre tread is a generic block pattern.
+- The Viettel word mark is redrawn from strokes and differs slightly from the real one.
+- The front left view of the mirror arms and the machine gun's feed side are approximate.
 
 ## Print notes
 
 Files in `print/` are 1:35, in millimetres, one colour, with z = 0 at the ground. They are **not print-ready**.
 
-- Size 364 x 110 x 159 mm. It needs a large bed or a cut.
-- The STL is one union, with 2 non-manifold edges left after welding. Run your slicer's repair step.
+- Size 347 x 136 x 150 mm. It needs a large bed or a cut.
+- The STL is one union with 2 non-manifold edges. Run your slicer's repair step.
 - Colour-only parts (`paint_*`: camouflage) are left out of the print files.
 - Rivets, tubes, wipers, mirror arms, the machine gun and hoses are under 1 mm at 1:35 and may not print.
-  Some small details form loose shells.
+  A few hidden parts under the chassis form loose shells.
 
 ## Sources
 
