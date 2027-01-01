@@ -1,7 +1,7 @@
 # USV-F-01 unmanned obstacle-breaching boat: display model
 
 Remotely operated boat carrying the FMV-T2HQ single line-charge launcher, shown as a real boat at VDE 2026.
-External appearance only. Units are metres, Z up, bow = +X, port = +Y, keel z = 0, x = 0 at mid-length
+External appearance only. Units are metres, Z up, bow = +X, port = +Y, lowest keel point z = 0, x = 0 at mid-length
 of the hull (the water-jet unit extends aft of the transom).
 
 Identification: the photos used are captioned as the unmanned obstacle-breaching system in the
@@ -34,42 +34,53 @@ Whether 7.5 m includes the water jet is not stated. With the jet the model is ab
 
 ## 2. Measured from photos
 
-Camera solve over 5 views (two vietnam.vn, two Thanh Nien, one QDND photo of the boat on a crane),
-20 points, 21 of 24 starts agree, median error 0.3 to 2.1 px (images 660 to 2560 px wide).
-Length was fixed, and the vertical datum was tied to the stem top. The beam was not fixed: one stern corner,
-with only a loose prior, solved at a half-width of 1.24 m, consistent with the published 2.5 m.
-Overlays of the model through all five cameras were checked. About 11 photos were used in all,
-including close views of the launcher, wheelhouse and sensor head, and a QDND bow view.
+Joint solve of camera positions, lens distortion, points and mirrored hull lines (deck edge, chine, keel) over
+6 views (two Thanh Nien, two vietnam.vn, two QDND). Median error 0.5 to 1.5 per 1000 px of image width.
+Largest single misses are about 13 per 1000. The model was overlaid on the distortion-corrected photos
+in all six views. Three close photos not used in the solve (wheelhouse, sensor head, launcher) were compared by eye
+only, from hand-placed cameras.
+
+**Beam check.** Length was fixed at 7.5 m and the beam left free: the photos give 2.51 m against the published 2.5 m.
+The reverse is looser: with the beam fixed and the length free, the photos give about 7.27 m, 3 % short of the published 7.5 m.
+**Depth.** Keel to deck edge measures about 1.15 m near mid-length, the published hull depth.
 
 | Item | Value (m) |
 |---|---|
-| Red bottom paint up to | z 0.47 |
-| Stern platform deck | z 0.97, aft of x -2.85 |
-| Window of the wheelhouse | z 1.35 to 1.9 |
-| Radar dome | x -0.83, z 2.9 to 3.1, diameter 0.66 |
-| Launcher rail tip | about z 2.6 |
-| Water-jet nozzle | x -4.1, z 0.48 |
+| Deck edge: stern platform / step / bow | z 0.94 / 1.19 / 1.09 |
+| Step down to the stern platform | x -2.79 |
+| Chine: stern / mid-length / bow | z 0.39 / 0.33 / 0.56 |
+| Wheelhouse roof | z 1.95 |
+| Radar dome | x -0.69, z 2.80 to 3.08, diameter 0.67 |
+| Foredeck box | x 0.18 to 2.29, width 1.42 |
+| Launcher rail, upper end | z 2.68 |
+| Water-jet bucket, aft end | x -4.35 |
+
+What the photos show, and the model follows:
+
+- The red forefoot is deep and fully rounded. The keel is lowest near the bow and rises slightly aft.
+- The launcher has two black capsule tubes, one under the other, below one channel rail.
+- There is a side door to starboard only. The AMST badge is on that door and, to port, directly on the wall.
+  A harbour photo from another day shows the door without a badge.
+- The foredeck box is open at the top. A transverse oval hatch lies ahead of it.
 
 ## 3. Estimated
 
-- Underwater hull: keel and bilge lines, especially amidships, where the stand hides them.
-- The plan shape of the bow deck edge, fitted to few points.
-- Launcher internals between the columns: the number and spacing of the black tubes (modelled 2 x 2),
-  the cradle and the back of the rail.
-- Roof fittings, hatches, hinge bars, mount posts, jet linkage.
-- The vertical datum is not independent: depth is set to the published 1.15 m.
+- Where the red paint ends aft. It is visible at the bow and grey at the transom; the model changes colour at mid-length.
+- Keel and bottom panels aft of mid-length, where the stand and shadow hide them.
+- Inside of the foredeck box: only the port rail and its chain are seen, and the floor height is a guess.
+- The back of the satellite dish and panel, the parts between the launcher columns, and jet linkage.
 
 ## 4. Known differences
 
-- The round emblem lettering ("AMST") and the oval builder's plate are simplified shapes.
-- The wheelhouse window frame, door latches, cables and small pipe runs are simplified.
-- The water-jet unit is a simplified shape.
-- Photos of trials show people and fenders aboard; these and the display stand are not modelled.
+- The water-jet unit is simplified, and its bucket is modelled straight while one photo suggests it was turned.
+- The ring of small lettering on the builder's plate is not legible in the photos and is drawn as plain marks.
+- The wheelhouse interior seen through the window (steering wheel, panels) is not modelled; the glass is dark.
+- Loose cables, people, fenders, covers and the display stand are not modelled.
 
 ## Print notes
 
 - Paint markings are left out of the print files.
-- At 1:35 the mast lattice (about 0.6 mm bars), handles, rails and hinges are fragile or below printer
+- At 1:35 the mast lattice (about 0.4 mm bars), handles, rails and hinges are fragile or below printer
   resolution. Thicken them before printing.
 - The print files pass `sculta inspect` (watertight). The export reported a shifted-tool Boolean
   approximation under 0.3 mm at full scale. They have not been test-printed or sliced.
