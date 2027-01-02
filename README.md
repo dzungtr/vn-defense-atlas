@@ -39,6 +39,7 @@ for 3D printing and visual effects.
 | [XKNL-03](XKNL-03/) | Fibre-optic controlled unmanned attack boat |
 | [USV-F-01](USV-F-01/) | Unmanned obstacle-breaching boat with a line-charge launcher |
 | [TN-03](TN-03/) | Combat-swimmer submersible, as displayed and stowed |
+| [TN-75](TN-75/) | 75-tonne-class midget submarine, boat 43 (size measured from photos) |
 | [YK-15C](YK-15C/) | One-way attack unmanned underwater vehicle |
 | [BCD-01](BCD-01/) | UAV-BCD.01 fixed-wing one-way attack UAV |
 | [GR2-50](GR2-50/) | UAV-GR2-50 delta-wing one-way attack UAV |
