@@ -85,3 +85,8 @@ Counted in the photos, to within one or two: 34 horizontal slats on the face and
 
 At 1:35 the model is about 323 x 134 x 194 mm. Handrails come out near 1.1 mm, the lamp and cooler grilles near 0.2 mm, and the
 wire loops on the antenna edge near 0.5 mm, so it suits resin printing.
+
+The file holds two overlapping bodies that join into one connected piece (checked with a boolean union of the STL). The axles now
+reach the wheel discs, as on any truck. Small brackets, not seen in the photos, are print aids: jacks to frame, air intake and its
+round filter, tanks, fenders, mudflaps, rear boxes, marker lamps, mirrors and roof lamp. The two at the air intake show from above,
+between the cab and the cabinet.

@@ -62,6 +62,8 @@ assumed body width of 2.42 m; the tyres then measure 1.15 m, which fits a 12.00-
 - Radar antenna from behind and above, cabinet roof, deck fittings, underside: hardly visible or not visible.
 - Flat panel above the dish: seen from one side only.
 - Launcher roof camouflage and underside.
+- Radar: turntable and wheel hubs on the front axle, hidden in the photos. Mounts between the side antennas and the head: the rear
+  photos show machinery there, modelled as plain blocks.
 
 ## 4. Conflicts
 
@@ -99,3 +101,7 @@ Some 2026 photos were taken at rehearsals in the days before opening, so small s
 
 Files in `print/` are 1:35, in millimetres, one colour, one body each, z = 0 at the ground. Rails, cables, rivets and the
 missile fins are very thin at this scale; thicken them or print in resin.
+
+Each file is one connected piece (checked with a boolean union of the STL). Small hidden brackets and pins are print aids. On the
+radar they join the deck, underdeck boxes, rear jacks, stairs, rear mudguards, loudspeaker, dish and feed arm; on the launcher,
+the levelling arms and side steps.

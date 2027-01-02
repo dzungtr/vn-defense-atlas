@@ -123,6 +123,8 @@ Files in `print/` are 1:35, in millimetres, one colour. They are **not print-rea
 | `tn_03` | 365.7 x 115.5 x 130.1 |
 | `tn_03_stowed` | 365.7 x 115.5 x 71.5 |
 
+- All parts join into one connected piece (checked with a boolean union of the STL). The steering column runs into the
+  wheel hub, and the small fitting on top of each thruster is 1 cm deeper.
 - One union body each. The drives and their covers reach below z = 0.
 - The whip antenna (0.5 mm), cables, hoses, steering wheel, levers, rivets and fin plates (under 1 mm) are too
   thin to print reliably. Remove or thicken them.

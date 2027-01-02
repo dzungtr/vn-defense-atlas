@@ -82,6 +82,9 @@ What the photos show, and the model follows:
 - Paint markings are left out of the print files.
 - At 1:35 the mast lattice (about 0.4 mm bars), handles, rails and hinges are fragile or below printer
   resolution. Thicken them before printing.
+- All parts join into one connected piece (checked with a boolean union of the STL). Print aids: a foot under the sensor
+  pedestal and the bow camera bracket, a short post under the front end of each box rail, and 1 cm overlaps
+  in the sensor ring and the rail chain.
 - The print files pass `sculta inspect` (watertight). The export reported a shifted-tool Boolean
   approximation under 0.3 mm at full scale. They have not been test-printed or sliced.
 
