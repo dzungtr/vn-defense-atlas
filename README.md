@@ -29,6 +29,7 @@ for 3D printing and visual effects.
 | [VCU5-E](VCU5-E/) | VCU5/E counter-drone system, electromagnetic-pulse truck |
 | [VCS-01](VCS-01/) | Trường Sơn coastal missile system: VLV-01 launcher vehicle |
 | [VNAS-01](VNAS-01/) | Vân Phong ship-launched missile system: quad launchers, from a ship scale model (size estimated) |
+| [VSM-01](VSM-01/) | Sông Hồng anti-ship missile (VSM-01A) |
 | [VSM-02](VSM-02/) | Sông Mã anti-ship missile |
 | [TCN400](TCN400/) | Ship-launched anti-submarine missile (from a 1:4 display model) |
 | [TDH-10B](TDH-10B/) | TĐH-10B short-range coastal-defence missile and its tripod launcher |

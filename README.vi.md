@@ -29,6 +29,7 @@ tại Việt Nam, dùng cho in 3D và kỹ xảo hình ảnh.
 | [VCU5-E](VCU5-E/) | Tổ hợp chống UAV VCU5/E, xe xung điện từ |
 | [VCS-01](VCS-01/) | Tổ hợp tên lửa bờ Trường Sơn: xe bệ phóng VLV-01 |
 | [VNAS-01](VNAS-01/) | Tổ hợp tên lửa trên tàu Vân Phong: cụm bệ phóng bốn ống, dựng theo mô hình tàu (kích thước ước tính) |
+| [VSM-01](VSM-01/) | Tên lửa chống hạm Sông Hồng (VSM-01A) |
 | [VSM-02](VSM-02/) | Tên lửa chống hạm Sông Mã |
 | [TCN400](TCN400/) | Tên lửa chống ngầm phóng từ tàu (dựng theo mô hình trưng bày tỷ lệ 1:4) |
 | [TDH-10B](TDH-10B/) | Tên lửa tầm gần phòng thủ bờ biển, đảo TĐH-10B và giá phóng ba chân |
