@@ -98,6 +98,7 @@ Each asset has one top-level folder, named by its designation.
   SPEC.md          hand-written: published / measured / estimated values, with sources
   export.conf      optional, hand-written: export settings
   preview.png      generated: 4-view image of the primary model
+  preview-<model>.png  generated, optional: the same for each model in EXTRA_PREVIEWS
   print/           generated: STL + 3MF per model
   vfx/             generated: GLB + USDZ per model
 ```
@@ -108,6 +109,7 @@ Each asset has one top-level folder, named by its designation.
 |---|---|---|
 | `SCALE` | Print scale, so `35` means 1:35 | `350` |
 | `PRIMARY` | Model shown in `preview.png`, without `.sculta` | The only model; required if there are several |
+| `EXTRA_PREVIEWS` | Other models to render as `preview-<model>.png`, separated by spaces, without `.sculta` | None |
 
 ### Steps
 
