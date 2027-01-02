@@ -19,6 +19,7 @@ for 3D printing and visual effects.
 | [VTUAV-MALE-CONCEPT](VTUAV-MALE-CONCEPT/) | Speculative unarmed surveillance VTUAV-MALE with a belly SAR radar (not a real product) |
 | [XCB-01](XCB-01/) | Tracked amphibious infantry fighting vehicle |
 | [PTH-01](PTH-01/) | Tracked amphibious 122 mm self-propelled howitzer |
+| [T-1](T-1/) | Amphibious light tank |
 | [PTH-130](PTH-130/) | 130 mm wheeled self-propelled howitzer, 8x8, spades down |
 | [PTH-152](PTH-152/) | 152 mm wheeled self-propelled howitzer, 8x8, stabilisers down |
 | [PNA-2](PNA-2/) | 220 mm thermobaric rocket launcher on a 6x6 truck, launcher raised |

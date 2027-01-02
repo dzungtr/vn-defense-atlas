@@ -19,6 +19,7 @@ tại Việt Nam, dùng cho in 3D và kỹ xảo hình ảnh.
 | [VTUAV-MALE-CONCEPT](VTUAV-MALE-CONCEPT/) | Ý tưởng VTUAV-MALE trinh sát không vũ trang, gắn ra-đa SAR dưới bụng (không phải sản phẩm thật) |
 | [XCB-01](XCB-01/) | Xe chiến đấu bộ binh bánh xích bơi được |
 | [PTH-01](PTH-01/) | Pháo tự hành 122 mm bánh xích bơi được |
+| [T-1](T-1/) | Xe tăng hạng nhẹ bơi được |
 | [PTH-130](PTH-130/) | Pháo tự hành bánh lốp 130 mm, khung gầm 8x8, lưỡi cày hạ |
 | [PTH-152](PTH-152/) | Pháo tự hành bánh lốp 152 mm, khung gầm 8x8, chân chống hạ |
 | [PNA-2](PNA-2/) | Pháo phản lực nhiệt áp 220 mm trên xe tải 6x6, giàn phóng nâng |
