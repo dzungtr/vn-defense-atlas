@@ -83,13 +83,12 @@ each face. Badges and lettering were checked side by side: roundels on the nose,
 
 ## Print notes
 
-Files in `print/` are 1:35, in millimetres, one colour, with z = 0 at the ground. They are **not print-ready**.
+Files in `print/` are 1:35, in millimetres, one colour, with z = 0 at the ground.
 
 - Size 347 x 136 x 150 mm. It needs a large bed or a cut.
-- The STL is one union with 2 non-manifold edges. Run your slicer's repair step.
+- STL and 3MF are one watertight union with no non-manifold edges.
 - Colour-only parts (`paint_*`: camouflage) are left out of the print files.
 - Rivets, tubes, wipers, mirror arms, the machine gun and hoses are under 1 mm at 1:35 and may not print.
-  A few hidden parts under the chassis form loose shells.
 
 ## Sources
 
