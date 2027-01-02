@@ -73,6 +73,9 @@ round emblem in place of the red disc.
 - Paint, lettering and badges are left out of the print files.
 - At 1:35 thin parts (whip antennas about 0.9 mm across, cables, rings, hinges, bolts) are fragile
   or below printer resolution. Thicken or remove them before printing.
+- All parts join into one connected piece (checked with a boolean union of the STL). The square plate under the camera
+  head was missing because of a repeated part name, and is back. Print aids: taller satellite antenna rails,
+  a spacer under each whip antenna arm, and deeper feet on two lid hinges.
 - The print files pass `sculta inspect` (watertight). They have not been test-printed or sliced.
 
 ## Sources
