@@ -22,6 +22,7 @@ for 3D printing and visual effects.
 | [PTH-130](PTH-130/) | 130 mm wheeled self-propelled howitzer, 8x8, spades down |
 | [PTH-152](PTH-152/) | 152 mm wheeled self-propelled howitzer, 8x8, stabilisers down |
 | [PNA-2](PNA-2/) | 220 mm thermobaric rocket launcher on a 6x6 truck, launcher raised |
+| [DNA-2](DNA-2/) | ĐNA-2 220 mm thermobaric rocket for the PNA-2, fins folded |
 | [S-125-VT](S-125-VT/) | S-125-VT air-defence missile system: four-missile launcher and guidance radar |
 | [RV-02](RV-02/) | VHF surveillance radar on a 6x6 truck, antenna raised |
 | [VRS-MRS](VRS-MRS/) | Surveillance radar on an 8x8 truck |
@@ -62,6 +63,7 @@ Most models print at 1:35, so they fit together as a set. The exceptions are:
 | `HVSN` | 1:350 |
 | `SU-30MK2` | 1:72 |
 | `TCN400` | 1:20 |
+| `DNA-2` | 1:20 |
 | `BCD-01` | 1:16 |
 | `GR2-50` | 1:12 |
 | `BXL-02` | 1:12 |
