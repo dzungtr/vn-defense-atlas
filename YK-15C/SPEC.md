@@ -107,6 +107,8 @@ long and 7.8 mm thick, with antennas 0.7 mm across. They are in millimetres, one
 |---|---|
 | `yk_15c` | 340.0 x 72.0 x 125.5 |
 
+- All parts join into one connected piece (checked with a boolean union of the STL). The hub has a hidden 1 cm
+  shaft stub into the neck for this. It is a print aid.
 - One union body. The lower fin reaches 36 mm below the hull axis, so a stand or supports are needed.
 - Fins (0.9 to 1.9 mm), propeller blades (0.2 mm), duct wall (0.3 mm) and propeller struts (0.4 mm) are below what most
   printers can make; thicken them or print the propulsor separately.
