@@ -13,7 +13,7 @@ Anything taken from another aircraft is named in section 3.
 | File | Content |
 |---|---|
 | `su_30mk2.sculta` | Primary model: on the ground, gear down, canopy closed, empty pylons and rails |
-| `su_30mk2_flight.sculta` | Same aircraft with gear up, doors closed, slats in. Same datum as the primary model |
+| `su_30mk2_flight.sculta` | Same aircraft with gear up, doors closed, slats in (drooped 0.5 degrees so the print mesh closes cleanly). Same datum as the primary model |
 | `preview.png` | Quad view of the primary model |
 | `print/` | 1:72 STL and 3MF |
 | `vfx/` | Full-scale GLB and USDZ |
@@ -80,6 +80,7 @@ Photos were projected onto the model to read the coordinates.
 - **Overlays.** The model was rendered through all ten cameras and compared by eye over three rounds of corrections.
   For this the airframe was set at the photographed ride height, with the legs extended for the in-flight photos.
 - **Mesh.** Every part in both GLB files and both STL files was inspected after export: watertight, no non-manifold edges.
+  Each STL is a single connected piece. Hidden `join_*` parts inside the airframe tie on the radome, stabilators, flaperons and tip rails.
 - Asserts in the source hold length and span in both models, and height in the ground model.
 
 ## 4. Estimated or weak
@@ -111,7 +112,7 @@ Photos were projected onto the model to read the coordinates.
 - The nose probe, spine spike, fin spikes and blade aerials print under 1 mm thick. Expect to replace them with wire.
 - The canopy is a shell of about 0.3 mm with the cockpit open beneath it. Print it in resin, or thicken it first.
 - Supports are needed under the wings, tail and nose. The flight model has no stand.
-- The print union moves some faces by up to 4.5 mm at full size (0.06 mm at 1:72).
+- The print union moves some faces by about 1 mm at full size (0.02 mm at 1:72).
 - Painted areas are separate `paint_*` parts and are left out of the print files.
 
 ## Sources
