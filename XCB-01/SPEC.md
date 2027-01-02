@@ -106,9 +106,10 @@ Files in `print/` are 1:35, in millimetres, one colour, with z = 0 at the ground
 
 | Model | Size x, y, z (mm) | STL triangles |
 |---|---|---|
-| `xcb_01` | 204.2 x 93.8 x 151.5 | 198,110 |
+| `xcb_01` | 204.2 x 93.8 x 151.5 | 198,500 |
 
 - Two overlapping union bodies, checked with `sculta inspect`: WT=ok, NM=0. All GLB parts also pass.
+- A boolean union of all solids gives one connected piece, so nothing floats free.
 - Markings (parts named `paint_*`) are left out of the print files.
 - The antenna (to 5.3 m full size), handrails, guards and gun barrels are too thin to print reliably at 1:35.
 
