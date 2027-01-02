@@ -79,9 +79,9 @@ Side paint on the cab, shelter and containers is traced by hand or by colour fro
 
 ## Print notes
 
-Files in `print/` are 1:35, in millimetres, one colour: 385.2 x 111.9 x 202.9 mm, 194,904 triangles.
-Watertight, no non-manifold edges. The file holds two bodies, the running gear and everything else; they sit close
-together but are not joined, so print with supports and glue if needed.
+Files in `print/` are 1:35, in millimetres, one colour: 385.2 x 111.9 x 202.9 mm, 171,964 triangles.
+Watertight, no non-manifold edges. The file holds two overlapping bodies that join into one connected piece (checked with a
+boolean union of the STL). Spring seats on the axles (estimated, not visible in the photos) tie the running gear to the frame.
 Antennas, rails, lamp guards and ladders are under 1 mm thick: print in resin, or replace them with wire.
 Paint patches and flat markings are left out of the print files.
 
