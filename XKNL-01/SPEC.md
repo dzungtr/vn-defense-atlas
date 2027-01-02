@@ -70,6 +70,8 @@ and triangle (Dan Tri), then a yellow-ringed round emblem (vietnam.vn).
 - Paint, lettering and badges are left out of the print files.
 - At 1:35 thin parts (whip antennas about 0.9 mm across, cables, rings, hinges, bolts) are fragile
   or below printer resolution. Thicken or remove them before printing.
+- All parts join into one connected piece (checked with a boolean union of the STL). Four camera-pod screws are longer
+  inside the plate, and the data cable has a small plug at the antenna port. Both are print aids.
 - The print files pass `sculta inspect` (watertight). They have not been test-printed or sliced.
 
 ## Sources
