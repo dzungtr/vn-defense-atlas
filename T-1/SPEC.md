@@ -38,9 +38,9 @@ The camouflage and markings on the turret follow `turret_yaw`.
 
 ## 2. Measured from photos
 
-Eleven cameras were solved together from 145 points: ten hall photos and one trial photo.
+Eleven cameras were solved together from 143 points: ten hall photos and one trial photo.
 The trial photo was tied in by fixed hull and turret points only.
-Four of six starts agreed. The median error per photo was 0.03 to 0.08 % of image width.
+Two of four starts agreed. The median error per photo was 0.03 to 0.08 % of image width.
 The only scale is the 3.2 m width, taken over the outer edges of the mud flaps.
 Expect about 0.04 m across, 0.03 m in height and 0.12 m along the length.
 
@@ -58,7 +58,7 @@ Expect about 0.04 m across, 0.03 m in height and 0.12 m along the length.
 | Return roller radius | 0.11 |
 | Track width / pitch | 0.36 / about 0.123 |
 | Turret base length / width | 2.58 / 2.47 |
-| Star disc / CNQP disc / T-1 disc diameter | 0.30 / 0.30 / 0.37 |
+| Star, CNQP and T-1 disc diameter on show days | 0.42 each, see Markings |
 
 Counted: **seven road wheels** and four return rollers on each side, a six-hole idler at the front,
 a 15-tooth sprocket at the rear, 4 + 4 smoke launchers, two dazzler boxes, four four-lens sensors on the turret.
@@ -70,6 +70,41 @@ The trim vane is a thin plate hinged at the lip and folded flat, backwards, on t
 Poses, fitted after the cameras: the gun was at 9.0 to 9.5 deg elevation with the turret within 2 deg of straight ahead.
 The roof machine gun was at 3 deg, 15 deg and -5 deg in different photos.
 
+### Markings
+
+The discs were changed between set-up and the show. The model carries the **show-day** set.
+Each disc was flattened through the solved cameras and fitted with an ellipse; values are mean diameters in metres.
+
+| Photo | State | CNQP | Star | T-1 on the bow |
+|---|---|---|---|---|
+| Left side (6) | set-up | 0.30 | 0.31 | |
+| Front-left (2) | set-up | 0.30 | 0.31 | |
+| Right side (1) | set-up | 0.31 | 0.32 | |
+| Front-right (5) | set-up | 0.30 | glare, not fitted | 0.31 |
+| Rear-right (2) | set-up | hidden | 0.29 | |
+| Rear-left (3) | show | 0.42 | 0.40 | |
+| Front (7) | show | | | 0.40 to 0.42, partly hidden |
+| Right side (12) | show | 0.41 | 0.44 | |
+| Right side (11) | show | 0.41 | 0.42 | |
+| Trial photo (10) | trial | 0.42 | | 0.44, on the turret |
+
+The state is read from the disc size and the scene, not from a caption. The sources do not mention the change.
+Photos 11 and 12 were each posed afterwards from the hull and turret studs, so their star sizes are weaker.
+Those poses put the right star 0.07 m higher than modelled. The model uses its position between the turret studs and the roof edge,
+which agrees with the left star.
+The 0.40 star in the rear-left photo was read by eye, because glare broke the automatic fit.
+
+| Disc centre | Set-up | Show (modelled) |
+|---|---|---|
+| CNQP left, x / height above ground | 0.11 / 1.70 | 0.20 / 1.67 |
+| CNQP right | 0.50 / 1.72 | 0.635 / 1.65 |
+| Star left | 0.26 / 2.33 | 0.35 / 2.37 |
+| Star right | 0.33 / 2.35 | 0.325 / 2.37 |
+
+The show-day star has a thin red rim outside the yellow ring. On the set-up star the yellow ring is the outer edge.
+An earlier camera solve matched disc centres across the two states. Those matches were removed and the cameras solved again.
+It did not matter: hull length changed by 4 to 8 mm and the median point moved by 3 mm.
+
 ### Checks
 
 | Check | Result |
@@ -77,10 +112,10 @@ The roof machine gun was at 3 deg, 15 deg and -5 deg in different photos.
 | Hull length, scaled by width only | 7.98 m against 8 m published: **pass** |
 | Ground clearance | 0.54 m against 0.40 m published: higher, see Conflicts |
 | Height | no measured feature is at 2.3 m: **fail**, see Conflicts |
-| Leaving out one photo at a time | length 7.90 to 8.09 m; wheelbase, first to last wheel, spread 1.3 %; star to third wheel spread 2.8 % |
+| Leaving out one photo at a time | length 7.89 to 8.09 m; wheelbase, first to last wheel, spread 1.3 %; antenna base to third wheel spread 7.1 % (weak: few photos show the base) |
 | Overlays on the photos | rounds of comparison with the rear-right, then the front-left photo first looked at after the earlier corrections; hull, wheels and turret outlines lined up |
 
-Two of the twelve leave-one-out runs (all photos, and without the rear-right photo) had only one of two starts agree.
+Three of the twelve leave-one-out runs (all photos, without the rear-right photo, and without the front photo) had only one of two starts agree.
 Both overlay hold-backs were part of the camera solve. They test the model shape, not the cameras.
 
 ## 3. Estimated or weak
@@ -88,6 +123,7 @@ Both overlay hold-backs were part of the camera solve. They test the model shape
 - The underside, and the lower hull behind the wheels at the tail: not seen.
 - Turret roof fittings other than the sight, mast, antenna and weapon station: seen only at a low angle.
 - Suspension arms, final drives and inner wheel faces: hidden, simplified.
+- Outer wheel faces: a dished disc with twelve shallow radial waves. The wave depth (about 13 mm) is judged from highlights.
 - Roof weapon station: 0.05 m or worse, with simplified mechanism. Cables are left out.
 - Exhaust hood, headlamp cages, tools and deck handles: 0.05 to 0.1 m.
 - Muzzle bore and machine-gun details come from proportion, not measurement.
@@ -99,7 +135,10 @@ Traced from photos: hull sides, tail sides, bow plate, stern plate, turret sides
 and the lower hull between the wheels (coarse).
 Parts of the patches are hidden by fittings and were closed by eye.
 **Simplified or invented:** plain green on the turret roof, trim vane, fenders, outer deck and belly.
-The colours were picked by eye under hall lighting.
+The colours are medians from eight photos (seven in the hall, one outdoors), sampled on the hull sides near the CNQP disc.
+Each photo was corrected for exposure and tint by the white lettering on that disc, taken as sRGB 0.88.
+Base green, light green, brown and blue-black came out at sRGB (86, 97, 60), (112, 133, 69), (76, 66, 61) and (53, 55, 57).
+Single photos differ from these by about 15 to 30 %. Glare on the satin paint makes the dark colours the least certain.
 
 ## 4. Conflicts
 
@@ -140,4 +179,5 @@ The photos were used for measuring only. They are third-party and are not in thi
 8. https://dantri.com.vn/thoi-su/kham-pha-xe-tang-t-1-made-in-viet-nam-tai-trien-lam-quoc-phong-20261207171327010.htm (rear deck photo)
 9. https://www.vietnam.vn/trinh-lang-mau-xe-tang-dau-tien-do-viet-nam-che-tao-co-kha-nang-boi-bien (front deck and weapon station photos)
 10. https://vietnamnet.vn/en/vietnam-s-t-1-light-tank-to-make-public-debut-at-defence-expo-2578707.html (trial photo)
-11. https://www.vietnam.vn/en/xe-tang-t-1-made-in-vietnam-co-gi-dac-biet (turret and deck details)
+11. https://www.vietnam.vn/en/xe-tang-t-1-made-in-vietnam-co-gi-dac-biet (turret, deck and wheel details; right side photo)
+12. https://vov.vn/quan-su-quoc-phong/viet-nam/chiem-nguong-nam-dam-thep-xe-tang-t-1-cua-viet-nam-post1357663.vov (right side close photo)
