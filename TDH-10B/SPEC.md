@@ -15,9 +15,10 @@ the scale.
 | `tdh-10b-launcher.sculta` | Launch tube, cradle, head and tripod (primary model, ground at z = 0) |
 | `tdh-10b-missile.sculta` | Missile (x = 0 at the nose tip, z = 0 on the axis) |
 | `preview.png` | Quad view of the launcher |
+| `preview-tdh-10b-missile.png` | Quad view of the missile |
 | `print/` | 1:8 STL and 3MF of both |
 | `vfx/` | Full-scale GLB and USDZ of both |
-| `export.conf` | Print scale and primary model |
+| `export.conf` | Print scale, primary model and extra preview |
 
 ## 1. Published
 

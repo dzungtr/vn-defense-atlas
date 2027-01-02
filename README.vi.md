@@ -98,6 +98,7 @@ Mỗi sản phẩm có một thư mục ở cấp cao nhất, đặt tên theo k
   SPEC.md          viết tay: giá trị công bố / đo / ước lượng, kèm nguồn
   export.conf      tùy chọn, viết tay: thiết lập xuất tệp
   preview.png      tạo tự động: ảnh 4 góc nhìn của mô hình chính
+  preview-<model>.png  tạo tự động, không bắt buộc: ảnh tương tự cho từng mô hình trong EXTRA_PREVIEWS
   print/           tạo tự động: STL + 3MF cho mỗi mô hình
   vfx/             tạo tự động: GLB + USDZ cho mỗi mô hình
 ```
@@ -108,6 +109,7 @@ Mỗi sản phẩm có một thư mục ở cấp cao nhất, đặt tên theo k
 |---|---|---|
 | `SCALE` | Tỷ lệ in, ví dụ `35` nghĩa là 1:35 | `350` |
 | `PRIMARY` | Mô hình hiển thị trong `preview.png`, không kèm `.sculta` | Mô hình duy nhất; bắt buộc nếu có nhiều mô hình |
+| `EXTRA_PREVIEWS` | Các mô hình khác cần tạo ảnh `preview-<model>.png`, cách nhau bằng dấu cách, không kèm `.sculta` | Không có |
 
 ### Các bước
 

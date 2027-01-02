@@ -7,8 +7,9 @@
   - `<model>.sculta`: one or more; outputs are named after each
   - `SPEC.md`: published / measured / estimated values, each with sources
   - `preview.png`: one 4-view image of the primary model
+  - `preview-<model>.png` (optional): the same view of each model listed in `EXTRA_PREVIEWS=`
   - `export.conf` (optional): `SCALE=` print scale (default 350), `PRIMARY=` model for the preview
-    (required with several `.sculta`)
+    (required with several `.sculta`), `EXTRA_PREVIEWS=` other models to preview
   - `print/`: STL + 3MF
   - `vfx/`: GLB + USDZ
 - Regenerate outputs with `scripts/export.sh <folder>` after editing a `.sculta`.
