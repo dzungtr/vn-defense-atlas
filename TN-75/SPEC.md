@@ -12,7 +12,7 @@ boat, so the model combines two subjects:
 | Part | Taken from |
 |---|---|
 | Hull lines, keel, fins, propeller, deck plates, tube doors | Black "TN-75" display model in a Vietnamese museum (sources 1, 2) |
-| Sail fittings, mast, radome, side eyes, towing ring, number, marker buoy | Photos of boat 43 afloat (sources 2 to 5) |
+| Sail fittings, mast, radome, side eyes, towing ring, number, marker buoy | Photos of boat 43 afloat (source 4, and starboard photos found by image search) |
 
 The two agree where both are visible; see Checks. Below the waterline and aft of the sail, boat 43 itself is unseen.
 
@@ -153,7 +153,6 @@ Accessed 2027-01-02.
 11. https://www.navalnews.com/naval-news/2026/08/vietnam-begins-construction-indigenous-multipurpose-frigate/ (depth claim)
 12. https://www.globaldefensecorp.com/2026/08/18/vietnam-started-building-a-multipurpose-asw-frigate-locally/ (depth claim)
 
-The web page for the starboard photos of boat 43 was not recorded separately; they were found by image search among
-pages 2 to 5.
+The starboard photos of boat 43 were found by image search and their web page was not recorded.
 
 Reference photos are third-party and are not included in this repository. No photo, crop or overlay is included either.
