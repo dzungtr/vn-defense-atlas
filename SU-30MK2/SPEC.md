@@ -96,6 +96,8 @@ Photos were projected onto the model to read the coordinates.
 - Wing thickness and fin sections are shaped to match edges in photos. Nozzle petals: 16, not counted from a close-up.
 - Small stencils ("ОПАСНО" on the intakes, maintenance text) and weathering are left out. Lettering is redrawn.
 - Camouflage edges are crisp in the model; the real edges are slightly soft. Colours are matched by eye.
+- Underside grey is one material everywhere. Flat-shaded previews draw down-facing surfaces almost black; the paint itself is mid grey.
+- Flaperon numbers: about 0.27 m high, read from P8 with the drooped flaperon flattened by eye to its hinge and trailing edge, so good to a few centimetres.
 
 ## 5. Conflicts
 
@@ -111,6 +113,7 @@ Photos were projected onto the model to read the coordinates.
 - **Scale 1:72**, the usual scale for fighter kits: 305 mm long without the probe, 204 mm span. At 1:35 it would be over 600 mm.
 - The nose probe, spine spike, fin spikes and blade aerials print under 1 mm thick. Expect to replace them with wire.
 - The canopy is a shell of about 0.3 mm with the cockpit open beneath it. Print it in resin, or thicken it first.
+  It is left thin in the source because a thicker shell shows as a pale rim in the GLB.
 - Supports are needed under the wings, tail and nose. The flight model has no stand.
 - The print union moves some faces by about 1 mm at full size (0.02 mm at 1:72).
 - Painted areas are separate `paint_*` parts and are left out of the print files.
