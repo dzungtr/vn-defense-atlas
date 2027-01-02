@@ -22,7 +22,7 @@ down, loading crane folded. The vehicle itself was shown. The XNĐ-2 reload vehi
 | Developer | Weapons Institute (Viện Vũ khí), General Department of Defence Industry | markings |
 | Chassis | 6x6 truck, maker not named | yes |
 | Launch tubes | 18, for 220 mm rockets | count yes; bore measured |
-| Rocket length | 4.65 m | no; the launcher measures about 4.7 m |
+| Launch tube length | 4.65 m | no; the launcher measures about 4.7 m. The rocket is 4.012 m, see [DNA-2](../DNA-2/) |
 | Length x width x height (display board, quoted by Janes) | 11 x 3 x 4 m | no, see section 4 |
 | Weight, crew, road speed | 30.5 t, 3, 90 km/h | no |
 

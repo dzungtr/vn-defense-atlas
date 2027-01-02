@@ -22,6 +22,7 @@ tại Việt Nam, dùng cho in 3D và kỹ xảo hình ảnh.
 | [PTH-130](PTH-130/) | Pháo tự hành bánh lốp 130 mm, khung gầm 8x8, lưỡi cày hạ |
 | [PTH-152](PTH-152/) | Pháo tự hành bánh lốp 152 mm, khung gầm 8x8, chân chống hạ |
 | [PNA-2](PNA-2/) | Pháo phản lực nhiệt áp 220 mm trên xe tải 6x6, giàn phóng nâng |
+| [DNA-2](DNA-2/) | Đạn phản lực nhiệt áp ĐNA-2 cỡ 220 mm của PNA-2, cánh đuôi gập |
 | [S-125-VT](S-125-VT/) | Tổ hợp tên lửa phòng không S-125-VT: bệ phóng bốn tên lửa và đài ra-đa điều khiển |
 | [RV-02](RV-02/) | Ra-đa cảnh giới băng VHF trên xe tải 6x6, ăng-ten nâng |
 | [VRS-MRS](VRS-MRS/) | Ra-đa cảnh giới trên xe tải 8x8 |
@@ -63,6 +64,7 @@ Hầu hết mô hình có tỷ lệ in 1:35 nên có thể trưng bày cùng nha
 | `HVSN` | 1:350 |
 | `SU-30MK2` | 1:72 |
 | `TCN400` | 1:20 |
+| `DNA-2` | 1:20 |
 | `BCD-01` | 1:16 |
 | `GR2-50` | 1:12 |
 | `BXL-02` | 1:12 |
