@@ -39,6 +39,7 @@ tại Việt Nam, dùng cho in 3D và kỹ xảo hình ảnh.
 | [XKNL-03](XKNL-03/) | Xuồng cảm tử không người lái điều khiển bằng cáp quang |
 | [USV-F-01](USV-F-01/) | Xuồng không người lái phá vật cản, lắp ống phóng lượng nổ dài |
 | [TN-03](TN-03/) | Tàu ngầm mini cho đặc công nước, ở trạng thái trưng bày và thu gọn |
+| [TN-75](TN-75/) | Tàu ngầm mini lớp 75 tấn, tàu số 43 (kích thước đo từ ảnh) |
 | [YK-15C](YK-15C/) | Phương tiện ngầm không người lái cảm tử |
 | [BCD-01](BCD-01/) | Máy bay không người lái cảm tử cánh cố định UAV-BCD.01 |
 | [GR2-50](GR2-50/) | Máy bay không người lái cảm tử cánh tam giác UAV-GR2-50 |
