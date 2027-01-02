@@ -110,9 +110,10 @@ Files in `print/` are 1:35, in millimetres, one colour, with z = 0 at the ground
 
 | Model | Size x, y, z (mm) | STL triangles |
 |---|---|---|
-| `pt_176` | 191.8 x 134.8 x 172.0 | 165,314 |
+| `pt_176` | 191.8 x 134.8 x 172.0 | 185,174 |
 
-- One file, checked with `sculta inspect`: WT=ok, NM=0. The chain links are separate loose bodies.
+- One file, checked with `sculta inspect`: WT=ok, NM=0. One connected piece: a thin line
+  through the links (`rail_chain_cores`) is a print aid, not a real part.
 - The chains (0.3 mm wire at 1:35), rail posts (1.2 mm), steps, rungs and coolant rods (under 1 mm) are too thin to
   print reliably. Delete the `rail_chain_*` parts and replace rods and posts with wire.
 - Badges are raised by less than 0.3 mm at 1:35 and need paint or decals.

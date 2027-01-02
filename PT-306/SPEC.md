@@ -102,7 +102,7 @@ about 6 %, more likely too large than too small. If a real overall size appears,
 
 | Model | Size at 1:35 (mm) | Faces |
 |---|---|---|
-| `pt_306` | 92.7 x 90.8 x 110.0 | 51,736 |
+| `pt_306` | 92.7 x 90.8 x 110.0 | 51,754 |
 
 - One file, checked with `sculta inspect`: WT=ok, NM=0.
 - Hand rails (0.5 mm), door handles and muzzle rings are too thin to print reliably at 1:35; replace with wire.
