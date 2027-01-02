@@ -62,6 +62,7 @@ Side paint on the cab, shelter and containers is traced by hand or by colour fro
 - Front container covers: seen at a steep angle; paint patches approximate.
 - All four containers carry the same paint pattern per side. The photos show this for the upper and lower rows.
 - Paint on platform edges and tailboard: placed by eye.
+- Spring seats between the axles and the leaf springs.
 
 ## 4. Conflicts
 
