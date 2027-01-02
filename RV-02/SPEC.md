@@ -84,3 +84,7 @@ prove it. The model uses 21.6 m.
 
 At 1:35 the model is about 619 mm wide. The reflector wires come out near 0.25 mm and the dipole frames near 0.6 mm, so the
 antenna suits resin printing in sections, or a larger scale.
+
+The file holds two overlapping bodies that join into one connected piece (checked with a boolean union of the STL). The axles now
+reach the wheel discs, as on any truck. Small hidden brackets, not seen in the photos, are print aids: fuel tanks, rear fenders and
+mudflaps, fog lamps, hydraulic pipes, canvas cover and the two outer cable loops.
